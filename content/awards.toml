@@ -1,0 +1,33 @@
+type = "card"
+title = "Awards"
+description = "Honors and awards I have received."
+
+[[items]]
+title = "First-class scholarship for outstanding students"
+subtitle = "Beijing University of Posts and Telecommunications"
+date = "2025"
+
+[[items]]
+title = "Outstanding Undergraduate Graduate"
+subtitle = "Beijing Municipal Education Commission"
+date = "2024"
+
+[[items]]
+title = "Outstanding Undergraduate Graduate"
+subtitle = "Beijing University of Posts and Telecommunications"
+date = "2024"
+
+[[items]]
+title = "Second-class scholarship for outstanding students"
+subtitle = "Beijing University of Posts and Telecommunications"
+date = "2024"
+
+[[items]]
+title = "Second-class scholarship for outstanding students"
+subtitle = "Beijing University of Posts and Telecommunications"
+date = "2023"
+
+[[items]]
+title = "National Finals of the National Collegiate Internet of Things Programming Contest (Huawei Cup)"
+subtitle = "First Prize"
+date = "2021"

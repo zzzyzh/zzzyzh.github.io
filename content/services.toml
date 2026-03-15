@@ -1,0 +1,13 @@
+type = "card"
+title = "Services"
+description = "Professional services and community involvement."
+
+[[items]]
+title = "Conference Reviewer"
+subtitle = "MICCAI2026"
+date = "2026"
+
+[[items]]
+title = "Conference Reviewer"
+subtitle = "AAAI2026"
+date = "2025"

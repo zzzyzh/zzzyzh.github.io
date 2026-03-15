@@ -1,0 +1,72 @@
+[site]
+title = "Zhonghao Yan, 严中豪"
+description = "Master student at Beijing University of Posts and Telecommunications."
+favicon = "/favicon.jpg"
+last_updated = "Mar 14, 2026"
+
+[author]
+name = "Zhonghao Yan"
+title = "Master Student"
+institution = "Beijing University of Posts and Telecommunications"
+avatar = "/bio.jpg"
+
+[social]
+# Contact information (leave blank or delete to hide)
+
+email = "zhonghao.yan@bupt.edu.cn"
+location = "City, Country"
+location_url = "https://maps.google.com"
+location_details = [
+  "Beijing University of Posts and Telecommunications",
+  "Beijing, China"
+]
+google_scholar = "https://scholar.google.com/citations?user=CMzNexYAAAAJ&hl=zh-CN"
+orcid = "https://orcid.org"
+github = "https://github.com/zzzyzh"
+linkedin = "https://linkedin.com"
+
+[features]
+# Show a like button on the about page
+enable_likes = true
+
+# Display all subpages on a single page
+enable_one_page_mode = false
+
+[i18n]
+enabled = false
+locales = ["en"]
+default_locale = "en"
+# "auto" means the locale will be determined by the browser's language setting, "fixed" means the locale will be fixed to the default locale (but can be switched still, if you want to disable, set "enable=false")
+mode = "fixed"
+fixed_locale = "en"
+# If true, PRISM will remember user's language preference in browser's localStorage
+persist = false
+# Show a language switcher on the top right corner
+switcher = false
+
+[i18n.labels]
+en = "English"
+
+[[navigation]]
+title = "About"
+type = "page"
+target = "about"
+href = "/"
+
+[[navigation]]
+title = "Publications"
+type = "page"
+target = "publications"
+href = "/publications"
+
+[[navigation]]
+title = "Awards"
+type = "page"
+target = "awards"
+href = "/awards"
+
+[[navigation]]
+title = "Services"
+type = "page"
+target = "services"
+href = "/services"
