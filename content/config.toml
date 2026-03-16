@@ -60,6 +60,12 @@ target = "publications"
 href = "/publications"
 
 [[navigation]]
+title = "Experience"
+type = "page"
+target = "experience"
+href = "/experience"
+
+[[navigation]]
 title = "Awards"
 type = "page"
 target = "awards"

@@ -1,0 +1,45 @@
+type = "card"
+title = "Experience"
+description = "Study, Research, and Internship experiences."
+
+[[items]]
+title = "Research Intern"
+subtitle = "Simplexity Robotics"
+date = "2026.02 - Now"
+image = "/icons/sr.png"
+content = "Led by [Peng Jia](https://scholar.google.com/citations?user=Z_QY_VwAAAAJ&hl=en) and [Shanghang Zhang](https://scholar.google.com/citations?user=voqw10cAAAAJ&hl=en)"
+
+[[items]]
+title = "Master Student"
+subtitle = "Pattern Recognition and Intelligent System, CV Group"
+date = "2024.09 - Now"
+image = "/icons/bupt.png"
+content = "Supervised by [Kongming Liang](https://scholar.google.com/citations?user=dmlkJR4AAAAJ&hl=zh-CN) and [Zhanyu Ma](https://scholar.google.com/citations?user=5GAAs7IAAAAJ&hl=en)"
+
+[[items]]
+title = "Master Student"
+subtitle = "Beijing University of Posts and Telecommunications"
+date = "2024.09 - Now"
+image = "/icons/bupt.png"
+content = "Worked with [Muxi Diao]() and [Hengrui Kang](https://scholar.google.com/citations?user=kVbzWCAAAAAJ&hl=en)"
+
+[[items]]
+title = "Research Intern"
+subtitle = "Stepfun"
+date = "2025.09 - 2026.02"
+image = "/icons/stepfun.png"
+content = "Led by [Zheng Ge](https://scholar.google.com/citations?user=hJ-VrrIAAAAJ&hl=zh-CN) and [Xiangyu Zhang](https://scholar.google.com/citations?user=yuB-cfoAAAAJ&hl=zh-CN)"
+
+[[items]]
+title = "Bachelor Student"
+subtitle = "Queen Mary University of London"
+date = "2020.09 - 2024.06"
+image = "/icons/qmul.png"
+content = "Worked with [Binzhu Xie](https://scholar.google.com/citations?user=yFREVP0AAAAJ&hl=en) and [Sicheng Zhang](https://scholar.google.com/citations?user=exERJrYAAAAJ&hl=en)"
+
+[[items]]
+title = "Bachelor Student"
+subtitle = "Beijing University of Posts and Telecommunications"
+date = "2020.09 - 2024.06"
+image = "/icons/bupt.png"
+content = "Worked with [Tianyu Lin](https://scholar.google.com/citations?user=eHJYs-IAAAAJ&hl=en)"

@@ -1,6 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
+import ReactMarkdown from 'react-markdown';
 import { CardPageConfig } from '@/types/page';
 
 export default function CardPage({ config, embedded = false }: { config: CardPageConfig; embedded?: boolean }) {
@@ -29,7 +31,31 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                         className={`bg-white dark:bg-neutral-900 ${embedded ? "p-4" : "p-6"} rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-lg transition-all duration-200 hover:scale-[1.01]`}
                     >
                         <div className="flex justify-between items-start mb-2">
-                            <h3 className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary`}>{item.title}</h3>
+                            <div className="flex items-center gap-3">
+                                {item.image && (
+                                    <div className="flex-shrink-0 overflow-hidden rounded-md border border-neutral-200 dark:border-neutral-800 bg-white">
+                                        <Image
+                                            src={item.image}
+                                            alt={`${item.subtitle || item.title} icon`}
+                                            width={embedded ? 32 : 40}
+                                            height={embedded ? 32 : 40}
+                                            className="h-8 w-8 object-contain p-1 sm:h-10 sm:w-10"
+                                        />
+                                    </div>
+                                )}
+                                {item.link ? (
+                                    <a
+                                        href={item.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary transition-colors hover:text-accent`}
+                                    >
+                                        {item.title}
+                                    </a>
+                                ) : (
+                                    <h3 className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary`}>{item.title}</h3>
+                                )}
+                            </div>
                             {item.date && (
                                 <span className="text-sm text-neutral-500 font-medium bg-neutral-100 dark:bg-neutral-800 px-2 py-1 rounded">
                                     {item.date}
@@ -40,9 +66,23 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                             <p className={`${embedded ? "text-sm" : "text-base"} text-accent font-medium mb-3`}>{item.subtitle}</p>
                         )}
                         {item.content && (
-                            <p className={`${embedded ? "text-sm" : "text-base"} text-neutral-600 dark:text-neutral-500 leading-relaxed`}>
-                                {item.content}
-                            </p>
+                            <div className={`${embedded ? "text-sm" : "text-base"} text-neutral-600 dark:text-neutral-500 leading-relaxed`}>
+                                <ReactMarkdown
+                                    components={{
+                                        p: ({ children }) => <p className="mb-0">{children}</p>,
+                                        a: ({ ...props }) => (
+                                            <a
+                                                {...props}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-accent font-medium transition-colors hover:underline"
+                                            />
+                                        ),
+                                    }}
+                                >
+                                    {item.content}
+                                </ReactMarkdown>
+                            </div>
                         )}
                         {item.tags && (
                             <div className="flex flex-wrap gap-2 mt-4">

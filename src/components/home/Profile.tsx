@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import {
@@ -36,8 +36,10 @@ interface ProfileProps {
 
 export default function Profile({ author, social, features, researchInterests }: ProfileProps) {
     const messages = useMessages();
+    const clustrMapsRef = useRef<HTMLDivElement | null>(null);
 
     const [hasLiked, setHasLiked] = useState(false);
+    const [useClustrMapsImageFallback, setUseClustrMapsImageFallback] = useState(false);
     const [showThanks, setShowThanks] = useState(false);
     const [showAddress, setShowAddress] = useState(false);
     const [isAddressPinned, setIsAddressPinned] = useState(false);
@@ -54,6 +56,33 @@ export default function Profile({ author, social, features, researchInterests }:
             setHasLiked(true);
         }
     }, [features.enable_likes]);
+
+    useEffect(() => {
+        const container = clustrMapsRef.current;
+        if (!container) return;
+
+        const hostname = window.location.hostname;
+        if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '0.0.0.0') {
+            setUseClustrMapsImageFallback(true);
+            return;
+        }
+
+        if (container.querySelector('#clustrmaps')) return;
+
+        const script = document.createElement('script');
+        script.id = 'clustrmaps';
+        script.type = 'text/javascript';
+        script.async = true;
+        script.src = 'https://cdn.clustrmaps.com/map_v2.js?cl=ffffff&w=a&d=GQlGJIEK41hfkoLAHaGIgS1ZCkJZB9AIdu-FraXlkwI';
+        script.onerror = () => {
+            setUseClustrMapsImageFallback(true);
+        };
+        container.appendChild(script);
+
+        return () => {
+            container.innerHTML = '';
+        };
+    }, []);
 
     const handleLike = () => {
         const newLikedState = !hasLiked;
@@ -353,6 +382,29 @@ export default function Profile({ author, social, features, researchInterests }:
                     </div>
                 </div>
             )}
+
+            <div className="mt-6 flex justify-center">
+                {useClustrMapsImageFallback ? (
+                    <a
+                        href="https://clustrmaps.com/profile/1c9gz"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="Visit tracker"
+                        className="block"
+                    >
+                        <Image
+                            src="https://clustrmaps.com/map_v2.png?cl=ffffff&w=a&t=n&d=GQlGJIEK41hfkoLAHaGIgS1ZCkJZB9AIdu-FraXlkwI"
+                            alt="ClustrMaps visitor map"
+                            width={220}
+                            height={138}
+                            unoptimized
+                            className="block max-w-full h-auto"
+                        />
+                    </a>
+                ) : (
+                    <div ref={clustrMapsRef} className="min-h-[180px] w-full flex justify-center" />
+                )}
+            </div>
         </motion.div>
     );
 }
