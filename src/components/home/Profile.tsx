@@ -395,8 +395,8 @@ export default function Profile({ author, social, features, researchInterests }:
                         <Image
                             src="https://clustrmaps.com/map_v2.png?cl=ffffff&w=a&t=n&d=GQlGJIEK41hfkoLAHaGIgS1ZCkJZB9AIdu-FraXlkwI"
                             alt="ClustrMaps visitor map"
-                            width={220}
-                            height={138}
+                            width={160}
+                            height={100}
                             unoptimized
                             className="block max-w-full h-auto"
                         />
