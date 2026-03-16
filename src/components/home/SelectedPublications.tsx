@@ -86,8 +86,14 @@ export default function SelectedPublications({ publications, title, enableOnePag
                                 </div>
                             )}
                             <div className="flex-grow">
-                                <h3 className="font-semibold text-primary mb-2 leading-tight">
-                                    {pub.title}
+                                <h3 className="mb-2 leading-tight">
+                                    <Link
+                                        href={`/publications#${pub.id}`}
+                                        prefetch={true}
+                                        className="font-semibold text-primary transition-colors hover:text-accent"
+                                    >
+                                        {pub.title}
+                                    </Link>
                                 </h3>
                                 <p className="text-sm text-neutral-600 dark:text-neutral-500 mb-1">
                                     {pub.authors.map((author, idx) => (
