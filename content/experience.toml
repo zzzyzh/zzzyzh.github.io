@@ -3,11 +3,25 @@ title = "Experience"
 description = "Study, Research, and Internship experiences."
 
 [[items]]
+title = "Research Assistant"
+subtitle = "Shanghai AI Lab"
+date = "2026.03 - Now"
+image = "/icons/shanghai_ailab.png"
+content = "Led by [Weijia Li](https://scholar.google.com/citations?user=R6Rnh9IAAAAJ&hl=zh-CN) and [Conghui He](https://scholar.google.com/citations?user=PopTv7kAAAAJ&hl=en)"
+
+[[items]]
 title = "Research Intern"
 subtitle = "Simplexity Robotics"
 date = "2026.02 - Now"
 image = "/icons/sr.png"
 content = "Led by [Peng Jia](https://scholar.google.com/citations?user=Z_QY_VwAAAAJ&hl=en) and [Shanghang Zhang](https://scholar.google.com/citations?user=voqw10cAAAAJ&hl=en)"
+
+[[items]]
+title = "Research Assistant"
+subtitle = "Peking University"
+date = "2026.02 - Now"
+image = "/icons/pku.png"
+content = "Worked with [Jiaming Liu](https://scholar.google.com/citations?user=cPki5sUAAAAJ&hl=en) and [Hao Chen](https://scholar.google.com/citations?user=tT03tysAAAAJ&hl=zh-CN)"
 
 [[items]]
 title = "Master Student"
