@@ -7,7 +7,11 @@ title = "Research Assistant"
 subtitle = "Shanghai AI Lab"
 date = "2026.03 - Now"
 image = "/icons/shanghai_ailab.png"
-content = "Led by [Weijia Li](https://scholar.google.com/citations?user=R6Rnh9IAAAAJ&hl=zh-CN) and [Conghui He](https://scholar.google.com/citations?user=PopTv7kAAAAJ&hl=en)"
+content = """
+Led by [Weijia Li](https://scholar.google.com/citations?user=R6Rnh9IAAAAJ&hl=zh-CN) and [Conghui He](https://scholar.google.com/citations?user=PopTv7kAAAAJ&hl=en).
+
+Worked with [Hengrui Kang](https://scholar.google.com/citations?user=kVbzWCAAAAAJ&hl=en).
+"""
 
 [[items]]
 title = "Research Intern"
@@ -18,24 +22,21 @@ content = "Led by [Peng Jia](https://scholar.google.com/citations?user=Z_QY_VwAA
 
 [[items]]
 title = "Research Assistant"
-subtitle = "Peking University"
+subtitle = "Peking University, HMI Lab"
 date = "2026.02 - Now"
 image = "/icons/pku.png"
-content = "Worked with [Jiaming Liu](https://scholar.google.com/citations?user=cPki5sUAAAAJ&hl=en) and [Hao Chen](https://scholar.google.com/citations?user=tT03tysAAAAJ&hl=zh-CN)"
+content = """
+Supervised by [Shanghang Zhang](https://scholar.google.com/citations?user=voqw10cAAAAJ&hl=en).
+
+Worked with [Jiaming Liu](https://scholar.google.com/citations?user=cPki5sUAAAAJ&hl=en) and [Hao Chen](https://scholar.google.com/citations?user=tT03tysAAAAJ&hl=zh-CN).
+"""
 
 [[items]]
 title = "Master Student"
-subtitle = "Pattern Recognition and Intelligent System, CV Group"
+subtitle = "Beijing University of Posts and Telecommunications, PRIS Lab"
 date = "2024.09 - Now"
 image = "/icons/bupt.png"
-content = "Supervised by [Kongming Liang](https://scholar.google.com/citations?user=dmlkJR4AAAAJ&hl=zh-CN) and [Zhanyu Ma](https://scholar.google.com/citations?user=5GAAs7IAAAAJ&hl=en)"
-
-[[items]]
-title = "Master Student"
-subtitle = "Beijing University of Posts and Telecommunications"
-date = "2024.09 - Now"
-image = "/icons/bupt.png"
-content = "Worked with [Muxi Diao]() and [Hengrui Kang](https://scholar.google.com/citations?user=kVbzWCAAAAAJ&hl=en)"
+content = "Supervised by [Kongming Liang](https://scholar.google.com/citations?user=dmlkJR4AAAAJ&hl=zh-CN) and [Zhanyu Ma](https://scholar.google.com/citations?user=5GAAs7IAAAAJ&hl=en)."
 
 [[items]]
 title = "Research Intern"
