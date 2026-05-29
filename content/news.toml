@@ -7,8 +7,12 @@ date = "2026-01"
 content = "Joined [Simplexity Robotics](https://www.xiaohongshu.com/user/profile/698c4a21000000002303e5fb?xsec_token=AB7uprdie3Y9N540cWNCpwAZp6WsFUzb1mHYFnCKinO2M=&xsec_source=pc_note) as a Research Intern, led by [Peng Jia](https://scholar.google.com/citations?user=Z_QY_VwAAAAJ&hl=en) and [Shanghang Zhang](https://scholar.google.com/citations?user=voqw10cAAAAJ&hl=en) 🧑‍💻"
 
 [[news]]
+date = "2025-12"
+content = "Released [Step-GUI](https://opengelab.github.io/)! 🎉"
+
+[[news]]
 date = "2025-11"
-content = "[One paper](https://arxiv.org/abs/2508.08177) accepted to AAAI 2026 (CCF-A) 🎉"
+content = "[MedReasoner](https://arxiv.org/abs/2508.08177) accepted to AAAI 2026 (CCF-A)! 🎉"
 
 [[news]]
 date = "2025-09"
@@ -16,7 +20,11 @@ content = "Joined [StepFun](https://www.stepfun.com/company) as a Research Inter
 
 [[news]]
 date = "2025-06"
-content = "[One paper](https://arxiv.org/abs/2507.22100) accepted to ICCV 2025 (CCF-A)! 🎉"
+content = "[TRIG](https://arxiv.org/abs/2507.22100) accepted to ICCV 2025 (CCF-A)! 🎉"
+
+[[news]]
+date = "2025-01"
+content = "[One paper](https://arxiv.org/abs/2501.06692) accepted to ISBI 2025! 🎉"
 
 [[news]]
 date = "2024-09"
