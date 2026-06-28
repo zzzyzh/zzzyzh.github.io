@@ -5,12 +5,6 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: {
     unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'clustrmaps.com',
-      },
-    ],
   },
   /* config options here */
   webpack: (config) => {
