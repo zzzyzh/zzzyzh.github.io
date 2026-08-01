@@ -1,7 +1,6 @@
 export interface LocaleMessages {
   common: {
     all: string;
-    copyToClipboard: string;
   };
   navigation: {
     openMainMenu: string;
@@ -22,9 +21,6 @@ export interface LocaleMessages {
     send: string;
     sendEmail: string;
     researchInterests: string;
-    like: string;
-    liked: string;
-    thanks: string;
   };
   home: {
     about: string;
@@ -39,7 +35,6 @@ export interface LocaleMessages {
     type: string;
     noResults: string;
     abstract: string;
-    bibtex: string;
     code: string;
   };
   footer: {
@@ -51,7 +46,6 @@ export interface LocaleMessages {
 const en: LocaleMessages = {
   common: {
     all: 'All',
-    copyToClipboard: 'Copy to clipboard',
   },
   navigation: {
     openMainMenu: 'Open main menu',
@@ -72,9 +66,6 @@ const en: LocaleMessages = {
     send: 'Send',
     sendEmail: 'Send Email',
     researchInterests: 'Research Interests',
-    like: 'Like',
-    liked: 'Liked',
-    thanks: 'Thanks!',
   },
   home: {
     about: 'About',
@@ -89,7 +80,6 @@ const en: LocaleMessages = {
     type: 'Type',
     noResults: 'No publications found matching your criteria.',
     abstract: 'Abstract',
-    bibtex: 'BibTeX',
     code: 'Code',
   },
   footer: {
@@ -101,7 +91,6 @@ const en: LocaleMessages = {
 const zh: LocaleMessages = {
   common: {
     all: '全部',
-    copyToClipboard: '复制到剪贴板',
   },
   navigation: {
     openMainMenu: '打开主菜单',
@@ -122,9 +111,6 @@ const zh: LocaleMessages = {
     send: '发送',
     sendEmail: '发送邮件',
     researchInterests: '研究兴趣',
-    like: '点赞',
-    liked: '已点赞',
-    thanks: '感谢支持！',
   },
   home: {
     about: '关于我',
@@ -139,7 +125,6 @@ const zh: LocaleMessages = {
     type: '类型',
     noResults: '没有找到符合条件的论文。',
     abstract: '摘要',
-    bibtex: 'BibTeX',
     code: '代码',
   },
   footer: {

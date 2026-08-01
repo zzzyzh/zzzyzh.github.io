@@ -14,21 +14,16 @@ avatar = "/bio.jpg"
 # Contact information (leave blank or delete to hide)
 
 email = "zhonghao.yan@bupt.edu.cn"
-location = "City, Country"
-location_url = "https://maps.google.com"
+location = "Beijing, China"
+location_url = "https://www.google.com/maps/search/?api=1&query=Beijing+University+of+Posts+and+Telecommunications"
 location_details = [
   "Beijing University of Posts and Telecommunications",
   "Beijing, China"
 ]
 google_scholar = "https://scholar.google.com/citations?user=CMzNexYAAAAJ&hl=zh-CN"
-orcid = "https://orcid.org/0009-0007-6300-4884"
 github = "https://github.com/zzzyzh"
-linkedin = "https://linkedin.com"
 
 [features]
-# Show a like button on the about page
-enable_likes = true
-
 # Display all subpages on a single page
 enable_one_page_mode = false
 

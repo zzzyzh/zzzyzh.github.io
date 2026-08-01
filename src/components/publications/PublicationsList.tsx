@@ -8,7 +8,6 @@ import {
     FunnelIcon,
     CalendarIcon,
     BookOpenIcon,
-    ClipboardDocumentIcon,
     DocumentTextIcon
 } from '@heroicons/react/24/outline';
 import { Globe, Github } from 'lucide-react';
@@ -27,22 +26,22 @@ function getReleasedClassName(released: string): string {
     const text = released.toLowerCase();
 
     if (text.includes('ccf-a')) {
-        return 'text-red-600 dark:text-red-400';
+        return 'border-publication-ccf-a/25 bg-publication-ccf-a/10 text-publication-ccf-a';
     }
 
     if (text.includes('ccf-b')) {
-        return 'text-amber-600 dark:text-amber-400';
+        return 'border-publication-ccf-b/25 bg-publication-ccf-b/10 text-publication-ccf-b';
     }
 
     if (text.includes('technical report')) {
-        return 'text-blue-600 dark:text-blue-400';
+        return 'border-publication-report/25 bg-publication-report/10 text-publication-report';
     }
 
     if (text.includes('arxiv')) {
-        return 'text-neutral-700 dark:text-neutral-300';
+        return 'border-publication-preprint/20 bg-publication-preprint/10 text-publication-preprint';
     }
 
-    return 'text-neutral-900 dark:text-neutral-100';
+    return 'border-primary/20 bg-primary/5 text-primary';
 }
 
 function ArxivIcon() {
@@ -63,7 +62,6 @@ export default function PublicationsList({ config, publications, embedded = fals
     const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
     const [selectedType, setSelectedType] = useState<string | 'all'>('all');
     const [showFilters, setShowFilters] = useState(false);
-    const [expandedBibtexId, setExpandedBibtexId] = useState<string | null>(null);
     const [expandedAbstractId, setExpandedAbstractId] = useState<string | null>(null);
 
     useEffect(() => {
@@ -302,26 +300,26 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             </span>
                                         ))}
                                     </p>
-                                    {pub.released && (
-                                        <p
-                                            className={`text-sm font-semibold mb-3 ${getReleasedClassName(pub.released)}`}
-                                        >
-                                            {pub.released}
-                                        </p>
-                                    )}
                                     {pub.description && (
-                                        <p className="text-sm text-neutral-600 dark:text-neutral-500 mb-4 line-clamp-3">
+                                        <p className="text-sm text-neutral-600 dark:text-neutral-500 line-clamp-3">
                                             {pub.description}
                                         </p>
                                     )}
 
-                                    <div className="flex flex-wrap gap-2 mt-auto">
+                                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                                        {pub.released && (
+                                            <span
+                                                className={`inline-flex items-center whitespace-nowrap rounded-md border px-3 py-1 text-xs font-medium ${getReleasedClassName(pub.released)}`}
+                                            >
+                                                {pub.released}
+                                            </span>
+                                        )}
                                         {pub.project && (
                                             <a
                                                 href={pub.project}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-800 dark:text-neutral-300"
                                             >
                                                 <Globe className="h-3.5 w-3.5 mr-1.5" />
                                                 Project
@@ -332,7 +330,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 href={pub.paper}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-800 dark:text-neutral-300"
                                             >
                                                 <span className="mr-1.5 inline-flex items-center">
                                                     <ArxivIcon />
@@ -345,7 +343,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 href={pub.github || pub.code}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-800 dark:text-neutral-300"
                                             >
                                                 <Github className="h-3.5 w-3.5 mr-1.5" />
                                                 Code
@@ -356,7 +354,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 href={pub.huggingface}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-800 dark:text-neutral-300"
                                             >
                                                 <span className="mr-1.5 inline-flex items-center">
                                                     <HuggingFaceIcon />
@@ -369,7 +367,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 href={`https://doi.org/${pub.doi}`}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
+                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-800 dark:text-neutral-300"
                                             >
                                                 DOI
                                             </a>
@@ -378,7 +376,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             <button
                                                 onClick={() => setExpandedAbstractId(expandedAbstractId === pub.id ? null : pub.id)}
                                                 className={cn(
-                                                    "inline-flex items-center px-3 py-1 rounded-md text-xs font-medium transition-colors",
+                                                    "inline-flex items-center rounded-md border border-transparent px-3 py-1 text-xs font-medium transition-colors",
                                                     expandedAbstractId === pub.id
                                                         ? "bg-accent text-white"
                                                         : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white"
@@ -386,20 +384,6 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             >
                                                 <DocumentTextIcon className="h-3 w-3 mr-1.5" />
                                                 {messages.publications.abstract}
-                                            </button>
-                                        )}
-                                        {pub.bibtex && (
-                                            <button
-                                                onClick={() => setExpandedBibtexId(expandedBibtexId === pub.id ? null : pub.id)}
-                                                className={cn(
-                                                    "inline-flex items-center px-3 py-1 rounded-md text-xs font-medium transition-colors",
-                                                    expandedBibtexId === pub.id
-                                                        ? "bg-accent text-white"
-                                                        : "bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white"
-                                                )}
-                                            >
-                                                <BookOpenIcon className="h-3 w-3 mr-1.5" />
-                                                {messages.publications.bibtex}
                                             </button>
                                         )}
                                     </div>
@@ -417,31 +401,6 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                     <p className="text-sm text-neutral-600 dark:text-neutral-500 leading-relaxed">
                                                         {pub.abstract}
                                                     </p>
-                                                </div>
-                                            </motion.div>
-                                        ) : null}
-                                        {expandedBibtexId === pub.id && pub.bibtex ? (
-                                            <motion.div
-                                                key="bibtex"
-                                                initial={{ opacity: 0, height: 0 }}
-                                                animate={{ opacity: 1, height: 'auto' }}
-                                                exit={{ opacity: 0, height: 0 }}
-                                                className="overflow-hidden mt-4"
-                                            >
-                                                <div className="relative bg-neutral-50 dark:bg-neutral-800 rounded-lg p-4 border border-neutral-200 dark:border-neutral-700">
-                                                    <pre className="text-xs text-neutral-600 dark:text-neutral-500 overflow-x-auto whitespace-pre-wrap font-mono">
-                                                        {pub.bibtex}
-                                                    </pre>
-                                                    <button
-                                                        onClick={() => {
-                                                            navigator.clipboard.writeText(pub.bibtex || '');
-                                                            // Optional: Show copied feedback
-                                                        }}
-                                                        className="absolute top-2 right-2 p-1.5 rounded-md bg-white dark:bg-neutral-700 text-neutral-500 hover:text-accent shadow-sm border border-neutral-200 dark:border-neutral-600 transition-colors"
-                                                        title={messages.common.copyToClipboard}
-                                                    >
-                                                        <ClipboardDocumentIcon className="h-4 w-4" />
-                                                    </button>
                                                 </div>
                                             </motion.div>
                                         ) : null}

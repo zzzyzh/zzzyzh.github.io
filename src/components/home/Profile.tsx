@@ -6,11 +6,9 @@ import Image from 'next/image';
 import {
     EnvelopeIcon,
     AcademicCapIcon,
-    HeartIcon,
     MapPinIcon
 } from '@heroicons/react/24/outline';
 import { MapPinIcon as MapPinSolidIcon, EnvelopeIcon as EnvelopeSolidIcon } from '@heroicons/react/24/solid';
-import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
 import { Github, Linkedin, Pin } from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
 import { useMessages } from '@/lib/i18n/useMessages';
@@ -30,31 +28,18 @@ const OrcidIcon = ({ className }: { className?: string }) => (
 interface ProfileProps {
     author: SiteConfig['author'];
     social: SiteConfig['social'];
-    features: SiteConfig['features'];
     researchInterests?: string[];
 }
 
-export default function Profile({ author, social, features, researchInterests }: ProfileProps) {
+export default function Profile({ author, social, researchInterests }: ProfileProps) {
     const messages = useMessages();
     const visitorMapRef = useRef<HTMLDivElement | null>(null);
 
-    const [hasLiked, setHasLiked] = useState(false);
-    const [showThanks, setShowThanks] = useState(false);
     const [showAddress, setShowAddress] = useState(false);
     const [isAddressPinned, setIsAddressPinned] = useState(false);
     const [showEmail, setShowEmail] = useState(false);
     const [isEmailPinned, setIsEmailPinned] = useState(false);
     const [lastClickedTooltip, setLastClickedTooltip] = useState<'email' | 'address' | null>(null);
-
-    // Check local storage for user's like status
-    useEffect(() => {
-        if (!features.enable_likes) return;
-
-        const userHasLiked = localStorage.getItem('jiale-website-user-liked');
-        if (userHasLiked === 'true') {
-            setHasLiked(true);
-        }
-    }, [features.enable_likes]);
 
     useEffect(() => {
         const container = visitorMapRef.current;
@@ -74,20 +59,6 @@ export default function Profile({ author, social, features, researchInterests }:
         };
     }, []);
 
-    const handleLike = () => {
-        const newLikedState = !hasLiked;
-        setHasLiked(newLikedState);
-
-        if (newLikedState) {
-            localStorage.setItem('jiale-website-user-liked', 'true');
-            setShowThanks(true);
-            setTimeout(() => setShowThanks(false), 2000);
-        } else {
-            localStorage.removeItem('jiale-website-user-liked');
-            setShowThanks(false);
-        }
-    };
-
     const socialLinks = [
         ...(social.email ? [{
             name: messages.profile.email,
@@ -102,7 +73,7 @@ export default function Profile({ author, social, features, researchInterests }:
             isLocation: true,
         }] : []),
         ...(social.google_scholar ? [{
-            name: 'Google Scholar',
+            name: 'Scholar',
             href: social.google_scholar,
             icon: AcademicCapIcon,
         }] : []),
@@ -122,6 +93,9 @@ export default function Profile({ author, social, features, researchInterests }:
             icon: Linkedin,
         }] : []),
     ];
+
+    const contactButtonClass = 'flex w-full items-center justify-center space-x-2 rounded-lg border border-neutral-200 bg-neutral-100 px-3 py-2 text-sm font-medium text-neutral-700 transition-all duration-200 hover:border-accent hover:bg-accent/10 hover:text-accent hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-500 dark:hover:border-accent dark:hover:bg-accent/10 dark:hover:text-accent';
+    const activeContactButtonClass = 'border-accent bg-accent/10 text-accent';
 
     return (
         <motion.div
@@ -156,13 +130,16 @@ export default function Profile({ author, social, features, researchInterests }:
             </div>
 
             {/* Contact Links */}
-            <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-6 relative px-2">
+            <div className="relative mx-auto mb-6 grid w-full max-w-sm grid-cols-2 gap-2 px-2">
                 {socialLinks.map((link) => {
                     const IconComponent = link.icon;
                     if (link.isLocation) {
                         return (
-                            <div key={link.name} className="relative">
-                                <button
+                            <div key={link.name} className="relative min-w-0">
+                                <motion.button
+                                    type="button"
+                                    whileHover={{ scale: 1.02 }}
+                                    whileTap={{ scale: 0.98 }}
                                     onMouseEnter={() => {
                                         if (!isAddressPinned) setShowAddress(true);
                                         setLastClickedTooltip('address');
@@ -173,18 +150,17 @@ export default function Profile({ author, social, features, researchInterests }:
                                         setShowAddress(!isAddressPinned);
                                         setLastClickedTooltip('address');
                                     }}
-                                    className={`p-2 sm:p-2 transition-colors duration-200 ${isAddressPinned
-                                        ? 'text-accent'
-                                        : 'text-neutral-600 dark:text-neutral-400 hover:text-accent'
-                                        }`}
+                                    className={`${contactButtonClass} ${isAddressPinned ? activeContactButtonClass : ''}`}
                                     aria-label={link.name}
+                                    aria-expanded={showAddress || isAddressPinned}
                                 >
                                     {isAddressPinned ? (
-                                        <MapPinSolidIcon className="h-5 w-5" />
+                                        <MapPinSolidIcon className="h-5 w-5 shrink-0" />
                                     ) : (
-                                        <MapPinIcon className="h-5 w-5" />
+                                        <MapPinIcon className="h-5 w-5 shrink-0" />
                                     )}
-                                </button>
+                                    <span className="whitespace-nowrap">{link.name}</span>
+                                </motion.button>
 
                                 {/* Address tooltip */}
                                 <AnimatePresence>
@@ -238,8 +214,11 @@ export default function Profile({ author, social, features, researchInterests }:
                     }
                     if (link.isEmail) {
                         return (
-                            <div key={link.name} className="relative">
-                                <button
+                            <div key={link.name} className="relative min-w-0">
+                                <motion.button
+                                    type="button"
+                                    whileHover={{ scale: 1.02 }}
+                                    whileTap={{ scale: 0.98 }}
                                     onMouseEnter={() => {
                                         if (!isEmailPinned) setShowEmail(true);
                                         setLastClickedTooltip('email');
@@ -250,18 +229,17 @@ export default function Profile({ author, social, features, researchInterests }:
                                         setShowEmail(!isEmailPinned);
                                         setLastClickedTooltip('email');
                                     }}
-                                    className={`p-2 sm:p-2 transition-colors duration-200 ${isEmailPinned
-                                        ? 'text-accent'
-                                        : 'text-neutral-600 dark:text-neutral-400 hover:text-accent'
-                                        }`}
+                                    className={`${contactButtonClass} ${isEmailPinned ? activeContactButtonClass : ''}`}
                                     aria-label={link.name}
+                                    aria-expanded={showEmail || isEmailPinned}
                                 >
                                     {isEmailPinned ? (
-                                        <EnvelopeSolidIcon className="h-5 w-5" />
+                                        <EnvelopeSolidIcon className="h-5 w-5 shrink-0" />
                                     ) : (
-                                        <EnvelopeIcon className="h-5 w-5" />
+                                        <EnvelopeIcon className="h-5 w-5 shrink-0" />
                                     )}
-                                </button>
+                                    <span className="whitespace-nowrap">{link.name}</span>
+                                </motion.button>
 
                                 {/* Email tooltip */}
                                 <AnimatePresence>
@@ -308,16 +286,19 @@ export default function Profile({ author, social, features, researchInterests }:
                         );
                     }
                     return (
-                        <a
+                        <motion.a
                             key={link.name}
                             href={link.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-2 sm:p-2 text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors duration-200"
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            className={contactButtonClass}
                             aria-label={link.name}
                         >
-                            <IconComponent className="h-5 w-5" />
-                        </a>
+                            <IconComponent className="h-5 w-5 shrink-0" />
+                            <span className="whitespace-nowrap">{link.name}</span>
+                        </motion.a>
                     );
                 })}
             </div>
@@ -330,45 +311,6 @@ export default function Profile({ author, social, features, researchInterests }:
                         {researchInterests.map((interest, index) => (
                             <div key={index}>{interest}</div>
                         ))}
-                    </div>
-                </div>
-            )}
-
-            {/* Like Button */}
-            {features.enable_likes && (
-                <div className="flex justify-center">
-                    <div className="relative">
-                        <motion.button
-                            onClick={handleLike}
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 ${hasLiked
-                                ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400'
-                                : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 cursor-pointer'
-                                }`}
-                        >
-                            {hasLiked ? (
-                                <HeartSolidIcon className="h-4 w-4" />
-                            ) : (
-                                <HeartIcon className="h-4 w-4" />
-                            )}
-                            <span>{hasLiked ? messages.profile.liked : messages.profile.like}</span>
-                        </motion.button>
-
-                        {/* Thanks bubble */}
-                        <AnimatePresence>
-                            {showThanks && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: 10, scale: 0.8 }}
-                                    animate={{ opacity: 1, y: -10, scale: 1 }}
-                                    exit={{ opacity: 0, y: -20, scale: 0.8 }}
-                                    className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-full bg-accent text-white px-4 py-2 rounded-lg text-sm font-medium shadow-lg whitespace-nowrap"
-                                >
-                                    {messages.profile.thanks} 😊
-                                    <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-accent"></div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
                     </div>
                 </div>
             )}

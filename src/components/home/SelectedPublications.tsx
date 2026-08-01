@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
+import { Globe } from 'lucide-react';
 import { Publication } from '@/types/publication';
 import { useMessages } from '@/lib/i18n/useMessages';
 
@@ -16,22 +17,30 @@ function getReleasedClassName(released: string): string {
     const text = released.toLowerCase();
 
     if (text.includes('ccf-a')) {
-        return 'text-red-600 dark:text-red-400';
+        return 'border-publication-ccf-a/25 bg-publication-ccf-a/10 text-publication-ccf-a';
     }
 
     if (text.includes('ccf-b')) {
-        return 'text-amber-600 dark:text-amber-400';
+        return 'border-publication-ccf-b/25 bg-publication-ccf-b/10 text-publication-ccf-b';
     }
 
     if (text.includes('technical report')) {
-        return 'text-blue-600 dark:text-blue-400';
+        return 'border-publication-report/25 bg-publication-report/10 text-publication-report';
     }
 
     if (text.includes('arxiv')) {
-        return 'text-neutral-700 dark:text-neutral-300';
+        return 'border-publication-preprint/20 bg-publication-preprint/10 text-publication-preprint';
     }
 
-    return 'text-neutral-900 dark:text-neutral-100';
+    return 'border-primary/20 bg-primary/5 text-primary';
+}
+
+function ArxivIcon() {
+    return (
+        <span className="text-[10px] font-semibold italic leading-none tracking-tight">
+            arXiv
+        </span>
+    );
 }
 
 export default function SelectedPublications({ publications, title, enableOnePageMode = false }: SelectedPublicationsProps) {
@@ -114,17 +123,45 @@ export default function SelectedPublications({ publications, title, enableOnePag
                                         </span>
                                     ))}
                                 </p>
-                                {pub.released && (
-                                    <p
-                                        className={`text-sm font-semibold mb-2 ${getReleasedClassName(pub.released)}`}
-                                    >
-                                        {pub.released}
-                                    </p>
-                                )}
                                 {pub.description && (
                                     <p className="text-sm text-neutral-500 dark:text-neutral-500 line-clamp-2">
                                         {pub.description}
                                     </p>
+                                )}
+                                {(pub.released || pub.project || pub.paper) && (
+                                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                                        {pub.released && (
+                                            <span
+                                                className={`inline-flex items-center whitespace-nowrap rounded-md border px-3 py-1 text-xs font-medium ${getReleasedClassName(pub.released)}`}
+                                            >
+                                                {pub.released}
+                                            </span>
+                                        )}
+                                        {pub.project && (
+                                            <a
+                                                href={pub.project}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-900 dark:text-neutral-500"
+                                            >
+                                                <Globe className="mr-1.5 h-3.5 w-3.5" />
+                                                Project
+                                            </a>
+                                        )}
+                                        {pub.paper && (
+                                            <a
+                                                href={pub.paper}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-900 dark:text-neutral-500"
+                                            >
+                                                <span className="mr-1.5 inline-flex items-center">
+                                                    <ArxivIcon />
+                                                </span>
+                                                Paper
+                                            </a>
+                                        )}
+                                    </div>
                                 )}
                             </div>
                         </div>
