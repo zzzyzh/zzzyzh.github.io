@@ -21,6 +21,11 @@ title = "News"
 source = "news.toml"
 
 [[sections]]
+id = "research_trajectory"
+type = "trajectory"
+source = "research.toml"
+
+[[sections]]
 id = "featured_publications"
 type = "publications"
 title = "Selected Publications"

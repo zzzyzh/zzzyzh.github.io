@@ -3,17 +3,6 @@ title = "Experience"
 description = "Study, Research, and Internship experiences."
 
 [[items]]
-title = "Research Assistant"
-subtitle = "Shanghai AI Lab"
-date = "2026.03 - Now"
-image = "/icons/shanghai_ailab.png"
-content = """
-Supervised by [Weijia Li](https://scholar.google.com/citations?user=R6Rnh9IAAAAJ&hl=zh-CN) and [Conghui He](https://scholar.google.com/citations?user=PopTv7kAAAAJ&hl=en).
-
-Worked with [Hengrui Kang](https://scholar.google.com/citations?user=kVbzWCAAAAAJ&hl=en).
-"""
-
-[[items]]
 title = "Research Intern"
 subtitle = "Simplexity Robotics"
 date = "2026.02 - Now"
@@ -27,8 +16,17 @@ date = "2026.02 - Now"
 image = "/icons/pku.png"
 content = """
 Supervised by [Shanghang Zhang](https://scholar.google.com/citations?user=voqw10cAAAAJ&hl=en).
-
 Worked with [Jiaming Liu](https://scholar.google.com/citations?user=cPki5sUAAAAJ&hl=en) and [Hao Chen](https://scholar.google.com/citations?user=tT03tysAAAAJ&hl=zh-CN).
+"""
+
+[[items]]
+title = "Research Assistant"
+subtitle = "Shanghai AI Lab"
+date = "2026.01 - Now"
+image = "/icons/shanghai_ailab.png"
+content = """
+Supervised by [Weijia Li](https://scholar.google.com/citations?user=R6Rnh9IAAAAJ&hl=zh-CN) and [Conghui He](https://scholar.google.com/citations?user=PopTv7kAAAAJ&hl=en).
+Worked with [Hengrui Kang](https://scholar.google.com/citations?user=kVbzWCAAAAAJ&hl=en).
 """
 
 [[items]]
@@ -36,7 +34,10 @@ title = "Master Student"
 subtitle = "Beijing University of Posts and Telecommunications, PRIS Lab"
 date = "2024.09 - Now"
 image = "/icons/bupt.png"
-content = "Supervised by [Kongming Liang](https://scholar.google.com/citations?user=dmlkJR4AAAAJ&hl=zh-CN) and [Zhanyu Ma](https://scholar.google.com/citations?user=5GAAs7IAAAAJ&hl=en)."
+content = """
+Supervised by [Kongming Liang](https://scholar.google.com/citations?user=dmlkJR4AAAAJ&hl=zh-CN) and [Zhanyu Ma](https://scholar.google.com/citations?user=5GAAs7IAAAAJ&hl=en).
+Worked with [Muxi Diao](https://github.com/LeonDiao0427).
+"""
 
 [[items]]
 title = "Research Intern"

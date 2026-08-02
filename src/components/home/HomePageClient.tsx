@@ -4,17 +4,19 @@ import Profile from '@/components/home/Profile';
 import About from '@/components/home/About';
 import SelectedPublications from '@/components/home/SelectedPublications';
 import News, { NewsItem } from '@/components/home/News';
+import ResearchTrajectory from '@/components/home/ResearchTrajectory';
 import PublicationsList from '@/components/publications/PublicationsList';
 import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
 import type { SiteConfig } from '@/lib/config';
 import { Publication } from '@/types/publication';
+import type { ResearchTrajectoryData } from '@/types/researchTrajectory';
 import { CardPageConfig, PublicationPageConfig, TextPageConfig } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
 interface SectionConfig {
   id: string;
-  type: 'markdown' | 'publications' | 'list';
+  type: 'markdown' | 'publications' | 'list' | 'trajectory';
   title?: string;
   source?: string;
   filter?: string;
@@ -22,6 +24,7 @@ interface SectionConfig {
   content?: string;
   publications?: Publication[];
   items?: NewsItem[];
+  trajectory?: ResearchTrajectoryData;
 }
 
 type PageData =
@@ -93,6 +96,13 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                         title={section.title}
                       />
                     );
+                  case 'trajectory':
+                    return section.trajectory ? (
+                      <ResearchTrajectory
+                        key={section.id}
+                        data={section.trajectory}
+                      />
+                    ) : null;
                   default:
                     return null;
                 }

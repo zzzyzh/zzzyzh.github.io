@@ -1,0 +1,71 @@
+title = "Research Trajectory"
+description = "Three connected directions toward reliable multimodal intelligence: diagnosing model behavior, advancing grounded and adaptable MLLMs, and learning embodied agents that reason before acting."
+start_year = 2025
+end_year = 2026
+
+[[tracks]]
+id = "evaluation"
+title = "Evaluation"
+description = "Building fine-grained evaluations that reveal capability trade-offs and localize model failures in generative and multimodal systems."
+tone = "blue"
+
+[[tracks.works]]
+title = "TRIG"
+date = "2025-07"
+venue = "ICCV '25"
+href = "https://arxiv.org/abs/2507.22100"
+status = "accepted"
+
+[[tracks.works]]
+title = "DetailVerifyBench"
+date = "2026-04"
+venue = "arXiv '26"
+href = "https://zyx-hhnkh.github.io/DetailVerifyBench/"
+status = "preprint"
+
+[[tracks]]
+id = "reasoning-grounding"
+title = "Multimodal Large Language Models"
+description = "Advancing reasoning, grounding, and capability-preserving adaptation in MLLMs, with applications in medical imaging and GUI automation."
+tone = "gold"
+
+[[tracks.works]]
+title = "MedReasoner"
+date = "2025-08"
+venue = "AAAI '26"
+href = "https://pris-cv.github.io/MedReasoner/"
+status = "accepted"
+
+[[tracks.works]]
+title = "Step-GUI"
+date = "2025-12"
+venue = "Tech Report"
+href = "https://opengelab.github.io/"
+status = "preprint"
+
+[[tracks.works]]
+title = "EAFT"
+date = "2026-01"
+venue = "arXiv '26"
+href = "https://ymxyll.github.io/EAFT/"
+status = "preprint"
+
+[[tracks.works]]
+title = "Hepato-LLaVA"
+date = "2026-02"
+venue = "MICCAI '26"
+href = "https://pris-cv.github.io/Hepto-LLaVA/"
+status = "accepted"
+
+[[tracks]]
+id = "embodied-models"
+title = "Embodied Foundation Models"
+description = "Reinforcing physical world modeling by coupling adaptive latent reasoning with action for generalizable robotic manipulation."
+tone = "red"
+
+[[tracks.works]]
+title = "LaST-R1"
+date = "2026-04"
+venue = "arXiv '26"
+href = "https://siriyep.github.io/last-r1/"
+status = "preprint"

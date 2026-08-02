@@ -3,12 +3,13 @@ import { getMarkdownContent, getBibtexContent, getTomlContent, getPageConfig } f
 import { parseBibTeX } from '@/lib/bibtexParser';
 import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomePageClient';
 import { Publication } from '@/types/publication';
+import type { ResearchTrajectoryData } from '@/types/researchTrajectory';
 import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 
 interface SectionConfig {
   id: string;
-  type: 'markdown' | 'publications' | 'list';
+  type: 'markdown' | 'publications' | 'list' | 'trajectory';
   title?: string;
   source?: string;
   filter?: string;
@@ -16,6 +17,7 @@ interface SectionConfig {
   content?: string;
   publications?: Publication[];
   items?: NewsItem[];
+  trajectory?: ResearchTrajectoryData;
 }
 
 interface NewsItem {
@@ -53,6 +55,15 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
         return {
           ...section,
           items: newsData?.news || [],
+        };
+      }
+      case 'trajectory': {
+        const trajectory = section.source
+          ? getTomlContent<ResearchTrajectoryData>(section.source, locale)
+          : null;
+        return {
+          ...section,
+          trajectory: trajectory || undefined,
         };
       }
       default:
