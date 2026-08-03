@@ -3,9 +3,8 @@ title = "About"
 
 [profile]
 research_interests = [
-  "Embodied AI (VLA, WAM)",
-  "Multimodal Large Language Model",
-  "Medical Image Analysis"
+  "Embodied AI",
+  "Multimodal Large Language Model"
 ]
 
 [[sections]]
