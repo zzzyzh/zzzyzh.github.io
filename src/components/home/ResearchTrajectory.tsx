@@ -48,25 +48,47 @@ function getMonthIndex(date: string): number {
     return year * 12 + Math.max(0, Math.min(11, month - 1));
 }
 
-function getTimelinePosition(date: string, startYear: number, endYear: number): number {
+function createCompressedTimelineScale(
+    works: ResearchWork[],
+    startYear: number,
+    endYear: number,
+): (date: string) => number {
     const start = startYear * 12;
     const end = (endYear + 1) * 12 - 1;
-    const position = ((getMonthIndex(date) - start) / Math.max(1, end - start)) * 100;
-    return Math.max(5, Math.min(95, position));
+    const occupiedMonths = new Set(works.map((work) => getMonthIndex(work.date)));
+    const intervalWeights: number[] = [];
+    const cumulativeWeights = [0];
+
+    for (let month = start; month < end; month += 1) {
+        // Empty stretches shared by every track retain time order but consume less space.
+        const touchesPaper = occupiedMonths.has(month) || occupiedMonths.has(month + 1);
+        intervalWeights.push(touchesPaper ? 1 : 0.35);
+    }
+
+    for (const weight of intervalWeights) {
+        cumulativeWeights.push(cumulativeWeights[cumulativeWeights.length - 1] + weight);
+    }
+
+    const totalWeight = cumulativeWeights[cumulativeWeights.length - 1] || 1;
+
+    return (date: string) => {
+        const month = Math.max(start, Math.min(end, getMonthIndex(date)));
+        const progress = cumulativeWeights[month - start] / totalWeight;
+        return 6 + progress * 88;
+    };
 }
 
-function getYearPosition(year: number, startYear: number, endYear: number): number {
-    return getTimelinePosition(`${year}-01`, startYear, endYear);
+function getYearPosition(year: number, getPosition: (date: string) => number): number {
+    return getPosition(`${year}-01`);
 }
 
 function getRelaxedTimelinePositions(
     works: ResearchWork[],
-    startYear: number,
-    endYear: number,
+    getPosition: (date: string) => number,
 ): number[] {
     if (works.length === 0) return [];
 
-    const positions = works.map((work) => getTimelinePosition(work.date, startYear, endYear));
+    const positions = works.map((work) => getPosition(work.date));
     if (positions.length === 1) return positions;
 
     // Preserve the real time scale, only separating nodes that would visually collide.
@@ -113,6 +135,12 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
         { length: data.end_year - data.start_year + 1 },
         (_, index) => data.start_year + index,
     );
+    const allWorks = data.tracks.flatMap((track) => track.works);
+    const getTimelinePosition = createCompressedTimelineScale(
+        allWorks,
+        data.start_year,
+        data.end_year,
+    );
     const maxWorksInTrack = Math.max(0, ...data.tracks.map((track) => track.works.length));
     const timelineMinWidth = Math.max(480, years.length * 240, maxWorksInTrack * 140);
     const trajectoryMinWidth = 224 + timelineMinWidth;
@@ -156,7 +184,7 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
                                 <div
                                     key={year}
                                     className="absolute bottom-2 -translate-x-1/2"
-                                    style={{ left: `${getYearPosition(year, data.start_year, data.end_year)}%` }}
+                                    style={{ left: `${getYearPosition(year, getTimelinePosition)}%` }}
                                 >
                                     <span className="block h-2 w-px bg-neutral-300 dark:bg-neutral-600" />
                                     <span className="absolute bottom-3 left-1/2 -translate-x-1/2 text-[11px] font-semibold text-neutral-500">
@@ -171,8 +199,7 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
                         const styles = toneStyles[track.tone];
                         const workPositions = getRelaxedTimelinePositions(
                             track.works,
-                            data.start_year,
-                            data.end_year,
+                            getTimelinePosition,
                         );
 
                         return (
@@ -198,7 +225,7 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
                                         <span
                                             key={year}
                                             className="absolute inset-y-0 w-px bg-neutral-200/60 dark:bg-neutral-800/70"
-                                            style={{ left: `${getYearPosition(year, data.start_year, data.end_year)}%` }}
+                                            style={{ left: `${getYearPosition(year, getTimelinePosition)}%` }}
                                             aria-hidden="true"
                                         />
                                     ))}
