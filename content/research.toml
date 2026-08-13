@@ -16,6 +16,13 @@ venue = "ICCV '25"
 href = "https://arxiv.org/abs/2507.22100"
 status = "accepted"
 
+[[tracks.works]]
+title = "LingT2I"
+date = "2026-08"
+venue = "ACM MM '26"
+href = "https://arxiv.org/abs/2608.11002"
+status = "accepted"
+
 [[tracks]]
 id = "reasoning-grounding"
 title = "Multimodal Large Language Models"
