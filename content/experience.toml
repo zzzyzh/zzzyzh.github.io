@@ -5,14 +5,14 @@ description = "Study, Research, and Internship experiences."
 [[items]]
 title = "Research Intern"
 subtitle = "Simplexity Robotics"
-date = "2026.02 - Now"
+date = "2026.01 - Now"
 image = "/icons/sr.png"
 content = "Led by [Peng Jia](https://scholar.google.com/citations?user=Z_QY_VwAAAAJ&hl=en)"
 
 [[items]]
 title = "Research Assistant"
 subtitle = "Peking University, HMI Lab"
-date = "2026.02 - Now"
+date = "2026.01 - Now"
 image = "/icons/pku.png"
 content = """
 Supervised by [Shanghang Zhang](https://scholar.google.com/citations?user=voqw10cAAAAJ&hl=en).
@@ -30,6 +30,13 @@ Worked with [Hengrui Kang](https://scholar.google.com/citations?user=kVbzWCAAAAA
 """
 
 [[items]]
+title = "Research Intern"
+subtitle = "Stepfun"
+date = "2025.09 - 2026.02"
+image = "/icons/stepfun.png"
+content = "Led by [Zheng Ge](https://scholar.google.com/citations?user=hJ-VrrIAAAAJ&hl=zh-CN) and [Xiangyu Zhang](https://scholar.google.com/citations?user=yuB-cfoAAAAJ&hl=zh-CN)"
+
+[[items]]
 title = "Master Student"
 subtitle = "Beijing University of Posts and Telecommunications, PRIS Lab"
 date = "2024.09 - Now"
@@ -38,13 +45,6 @@ content = """
 Supervised by [Kongming Liang](https://scholar.google.com/citations?user=dmlkJR4AAAAJ&hl=zh-CN) and [Zhanyu Ma](https://scholar.google.com/citations?user=5GAAs7IAAAAJ&hl=en).
 Worked with [Muxi Diao](https://github.com/LeonDiao0427).
 """
-
-[[items]]
-title = "Research Intern"
-subtitle = "Stepfun"
-date = "2025.09 - 2026.02"
-image = "/icons/stepfun.png"
-content = "Led by [Zheng Ge](https://scholar.google.com/citations?user=hJ-VrrIAAAAJ&hl=zh-CN) and [Xiangyu Zhang](https://scholar.google.com/citations?user=yuB-cfoAAAAJ&hl=zh-CN)"
 
 [[items]]
 title = "Bachelor Student"
