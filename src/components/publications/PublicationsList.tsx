@@ -101,6 +101,28 @@ export default function PublicationsList({ config, publications, embedded = fals
         return uniqueTypes.sort();
     }, [publications]);
 
+    const ccfStats = useMemo(() => {
+        return publications.reduce((stats, publication) => {
+            const isFirstAuthor = publication.authors[0]?.isHighlighted === true;
+            const isCoFirstAuthor = publication.authors.some(
+                author => author.isHighlighted && author.isCoAuthor
+            );
+
+            if (!isFirstAuthor && !isCoFirstAuthor) {
+                return stats;
+            }
+
+            const released = publication.released?.toLowerCase() || '';
+            if (released.includes('ccf-a')) {
+                stats.ccfA += 1;
+            } else if (released.includes('ccf-b')) {
+                stats.ccfB += 1;
+            }
+
+            return stats;
+        }, { ccfA: 0, ccfB: 0 });
+    }, [publications]);
+
     // Filter publications
     const filteredPublications = useMemo(() => {
         return publications.filter(pub => {
@@ -131,9 +153,24 @@ export default function PublicationsList({ config, publications, embedded = fals
                     </p>
                 )}
                 {!embedded && (
-                    <p className="mt-3 text-sm italic text-neutral-500 dark:text-neutral-400">
-                        <span className="font-semibold">*</span>: Equal Contribution, <span className="font-semibold">&dagger;</span>: Project Lead, <span className="font-semibold">&Dagger;</span>: Corresponding Author
-                    </p>
+                    <>
+                        <p className="mt-3 text-sm italic text-neutral-500 dark:text-neutral-400">
+                            <span className="font-semibold">*</span>: Equal Contribution, <span className="font-semibold">&dagger;</span>: Project Lead, <span className="font-semibold">&Dagger;</span>: Corresponding Author
+                        </p>
+                        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+                            <span className="mr-1 font-medium text-neutral-600 dark:text-neutral-300">
+                                {messages.publications.firstAuthorCcfStats}
+                            </span>
+                            <span className="inline-flex items-center gap-2 rounded-md border border-publication-ccf-a/25 bg-publication-ccf-a/10 px-3 py-1 text-publication-ccf-a">
+                                <span>CCF-A</span>
+                                <span className="font-semibold tabular-nums">{ccfStats.ccfA}</span>
+                            </span>
+                            <span className="inline-flex items-center gap-2 rounded-md border border-publication-ccf-b/25 bg-publication-ccf-b/10 px-3 py-1 text-publication-ccf-b">
+                                <span>CCF-B</span>
+                                <span className="font-semibold tabular-nums">{ccfStats.ccfB}</span>
+                            </span>
+                        </div>
+                    </>
                 )}
             </div>
 

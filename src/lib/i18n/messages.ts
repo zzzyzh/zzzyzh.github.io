@@ -36,6 +36,7 @@ export interface LocaleMessages {
     noResults: string;
     abstract: string;
     code: string;
+    firstAuthorCcfStats: string;
   };
   footer: {
     lastUpdated: string;
@@ -81,6 +82,7 @@ const en: LocaleMessages = {
     noResults: 'No publications found matching your criteria.',
     abstract: 'Abstract',
     code: 'Code',
+    firstAuthorCcfStats: 'First/Co-first-author CCF publications',
   },
   footer: {
     lastUpdated: 'Last updated',
@@ -126,6 +128,7 @@ const zh: LocaleMessages = {
     noResults: '没有找到符合条件的论文。',
     abstract: '摘要',
     code: '代码',
+    firstAuthorCcfStats: '一作 / 共一 CCF 论文',
   },
   footer: {
     lastUpdated: '最近更新',
