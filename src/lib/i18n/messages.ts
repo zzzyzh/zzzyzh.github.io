@@ -82,7 +82,7 @@ const en: LocaleMessages = {
     noResults: 'No publications found matching your criteria.',
     abstract: 'Abstract',
     code: 'Code',
-    firstAuthorCcfStats: 'First/Co-first-author CCF publications',
+    firstAuthorCcfStats: 'First/Co-first-author publications',
   },
   footer: {
     lastUpdated: 'Last updated',
