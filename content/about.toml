@@ -4,7 +4,8 @@ title = "About"
 [profile]
 research_interests = [
   "Embodied AI",
-  "Multimodal Large Language Model"
+  "Multimodal Large Language Model",
+  "AI for X"
 ]
 
 [[sections]]
