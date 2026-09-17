@@ -147,7 +147,7 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
     );
     const maxWorksInTrack = Math.max(0, ...data.tracks.map((track) => track.works.length));
     const timelineMinWidth = Math.max(480, years.length * 240, maxWorksInTrack * 140);
-    const trajectoryMinWidth = 288 + timelineMinWidth;
+    const trajectoryMinWidth = 256 + timelineMinWidth;
 
     return (
         <motion.section
@@ -171,7 +171,7 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
                 tabIndex={0}
             >
                 <div style={{ minWidth: `${trajectoryMinWidth}px` }}>
-                    <div className="grid grid-cols-[18rem_minmax(0,1fr)] border-b border-neutral-200 dark:border-[rgba(148,163,184,0.18)]">
+                    <div className="grid grid-cols-[16rem_minmax(0,1fr)] border-b border-neutral-200 dark:border-[rgba(148,163,184,0.18)]">
                         <div className="sticky left-0 z-30 flex flex-col items-start justify-center gap-1 bg-neutral-50 px-4 py-2 text-[10px] font-medium text-neutral-500 dark:bg-neutral-900">
                             <span className="inline-flex items-center gap-1.5">
                                 <span className="h-2.5 w-2.5 rounded-full bg-primary" />
@@ -209,7 +209,7 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
                         return (
                             <div
                                 key={track.id}
-                                className={`grid grid-cols-[18rem_minmax(0,1fr)] ${trackIndex < data.tracks.length - 1
+                                className={`grid grid-cols-[16rem_minmax(0,1fr)] ${trackIndex < data.tracks.length - 1
                                     ? 'border-b border-neutral-200 dark:border-[rgba(148,163,184,0.18)]'
                                     : ''
                                     }`}
