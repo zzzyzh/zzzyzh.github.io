@@ -16,28 +16,32 @@ const toneStyles: Record<ResearchTone, {
     line: string;
     border: string;
     surface: string;
-    dot: string;
+    dotBorder: string;
+    dotFill: string;
 }> = {
     blue: {
         text: 'text-publication-report',
         line: 'bg-publication-report/25',
         border: 'border-publication-report/25',
         surface: 'bg-publication-report/10 hover:bg-publication-report/15',
-        dot: 'border-publication-report bg-publication-report',
+        dotBorder: 'border-publication-report',
+        dotFill: 'bg-publication-report',
     },
     gold: {
         text: 'text-publication-ccf-b',
         line: 'bg-publication-ccf-b/25',
         border: 'border-publication-ccf-b/25',
         surface: 'bg-publication-ccf-b/10 hover:bg-publication-ccf-b/15',
-        dot: 'border-publication-ccf-b bg-publication-ccf-b',
+        dotBorder: 'border-publication-ccf-b',
+        dotFill: 'bg-publication-ccf-b',
     },
     red: {
         text: 'text-publication-ccf-a',
         line: 'bg-publication-ccf-a/25',
         border: 'border-publication-ccf-a/25',
         surface: 'bg-publication-ccf-a/10 hover:bg-publication-ccf-a/15',
-        dot: 'border-publication-ccf-a bg-publication-ccf-a',
+        dotBorder: 'border-publication-ccf-a',
+        dotFill: 'bg-publication-ccf-a',
     },
 };
 
@@ -115,15 +119,15 @@ function getRelaxedTimelinePositions(
     return positions;
 }
 
-function StatusDot({ work, tone }: { work: ResearchWork; tone: ResearchTone }) {
+function ContributionDot({ work, tone }: { work: ResearchWork; tone: ResearchTone }) {
     const styles = toneStyles[tone];
-    const isAccepted = work.status === 'accepted';
+    const isPrimaryWork = work.role === 'primary';
 
     return (
         <span
-            className={`block h-3 w-3 rounded-full border-2 ${isAccepted
-                ? styles.dot
-                : `${styles.border} bg-background`
+            className={`block h-3 w-3 rounded-full border-2 ${styles.dotBorder} ${isPrimaryWork
+                ? styles.dotFill
+                : 'bg-background'
                 }`}
             aria-hidden="true"
         />
@@ -168,14 +172,14 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
             >
                 <div style={{ minWidth: `${trajectoryMinWidth}px` }}>
                     <div className="grid grid-cols-[14rem_minmax(0,1fr)] border-b border-neutral-200 dark:border-[rgba(148,163,184,0.18)]">
-                        <div className="sticky left-0 z-30 flex items-center gap-4 bg-neutral-50 px-4 py-3 text-[11px] font-medium text-neutral-500 dark:bg-neutral-900">
+                        <div className="sticky left-0 z-30 flex flex-col items-start justify-center gap-1 bg-neutral-50 px-4 py-2 text-[10px] font-medium text-neutral-500 dark:bg-neutral-900">
                             <span className="inline-flex items-center gap-1.5">
                                 <span className="h-2.5 w-2.5 rounded-full bg-primary" />
-                                Accepted
+                                First / Co-first / Project Lead
                             </span>
                             <span className="inline-flex items-center gap-1.5">
                                 <span className="h-2.5 w-2.5 rounded-full border-2 border-neutral-500 bg-background" />
-                                Preprint
+                                Non-first Author
                             </span>
                         </div>
                         <div className="relative h-12 border-l border-neutral-200 dark:border-[rgba(148,163,184,0.18)]">
@@ -245,7 +249,7 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
                                                     aria-hidden="true"
                                                 />
                                                 <span className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
-                                                    <StatusDot work={work} tone={track.tone} />
+                                                    <ContributionDot work={work} tone={track.tone} />
                                                 </span>
                                                 <a
                                                     href={work.href}
@@ -275,14 +279,14 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
             </div>
 
             <div className="space-y-4 md:hidden">
-                <div className="flex items-center gap-4 text-[11px] font-medium text-neutral-500">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium text-neutral-500">
                     <span className="inline-flex items-center gap-1.5">
                         <span className="h-2.5 w-2.5 rounded-full bg-primary" />
-                        Accepted
+                        First / Co-first / Project Lead
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                         <span className="h-2.5 w-2.5 rounded-full border-2 border-neutral-500 bg-background" />
-                        Preprint
+                        Non-first Author
                     </span>
                 </div>
 
@@ -312,7 +316,7 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
                                         rel="noopener noreferrer"
                                         className={`flex items-center gap-3 rounded-lg border px-3 py-2 transition-colors ${styles.border} ${styles.surface}`}
                                     >
-                                        <StatusDot work={work} tone={track.tone} />
+                                        <ContributionDot work={work} tone={track.tone} />
                                         <span className="min-w-0 flex-1">
                                             <span className={`block truncate text-xs font-semibold ${styles.text}`}>
                                                 {work.title}

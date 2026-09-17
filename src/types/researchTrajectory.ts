@@ -1,12 +1,12 @@
 export type ResearchTone = 'blue' | 'gold' | 'red';
-export type ResearchWorkStatus = 'accepted' | 'preprint';
+export type ResearchWorkRole = 'primary' | 'coauthor';
 
 export interface ResearchWork {
   title: string;
   date: string;
   venue: string;
   href: string;
-  status: ResearchWorkStatus;
+  role: ResearchWorkRole;
 }
 
 export interface ResearchTrack {

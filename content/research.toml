@@ -14,14 +14,14 @@ title = "TRIG"
 date = "2025-07"
 venue = "ICCV '25"
 href = "https://arxiv.org/abs/2507.22100"
-status = "accepted"
+role = "primary"
 
 [[tracks.works]]
 title = "LingT2I"
 date = "2026-03"
 venue = "ACM MM '26"
 href = "https://arxiv.org/abs/2608.11002"
-status = "accepted"
+role = "coauthor"
 
 [[tracks]]
 id = "reasoning-grounding"
@@ -34,21 +34,28 @@ title = "MedReasoner"
 date = "2025-08"
 venue = "AAAI '26"
 href = "https://arxiv.org/abs/2508.08177"
-status = "accepted"
+role = "primary"
 
 [[tracks.works]]
 title = "Step-GUI"
 date = "2025-12"
 venue = "Tech Report"
 href = "https://arxiv.org/abs/2512.15431"
-status = "preprint"
+role = "coauthor"
+
+[[tracks.works]]
+title = "EAFT"
+date = "2026-01"
+venue = "EMNLP '26"
+href = "https://arxiv.org/abs/2601.02151"
+role = "coauthor"
 
 [[tracks.works]]
 title = "Hepato-LLaVA"
 date = "2026-02"
 venue = "MICCAI '26"
 href = "https://arxiv.org/abs/2602.19424"
-status = "accepted"
+role = "primary"
 
 [[tracks]]
 id = "embodied-models"
@@ -61,4 +68,4 @@ title = "LaST-R1"
 date = "2026-04"
 venue = "arXiv '26"
 href = "https://arxiv.org/abs/2604.28192"
-status = "preprint"
+role = "primary"
