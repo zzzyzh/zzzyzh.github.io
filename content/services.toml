@@ -3,6 +3,11 @@ title = "Services"
 description = "Professional services and community involvement."
 
 [[items]]
+title = "Journal Reviewer"
+subtitle = "IEEE Transactions on Medical Imaging (TMI),"
+date = "2026"
+
+[[items]]
 title = "Conference Reviewer"
 subtitle = "MICCAI2026, NeurIPS2026, AAAI2027, ICLR2027"
 date = "2026"
