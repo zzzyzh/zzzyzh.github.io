@@ -66,6 +66,6 @@ tone = "red"
 [[tracks.works]]
 title = "LaST-R1"
 date = "2026-04"
-venue = "arXiv '26"
+venue = "NeurIPS '26"
 href = "https://arxiv.org/abs/2604.28192"
 role = "primary"
