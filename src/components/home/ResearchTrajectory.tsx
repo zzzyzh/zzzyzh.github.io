@@ -60,13 +60,15 @@ function createCompressedTimelineScale(
     const start = startYear * 12;
     const end = (endYear + 1) * 12 - 1;
     const occupiedMonths = new Set(works.map((work) => getMonthIndex(work.date)));
+    const firstOccupiedMonth = Math.min(...occupiedMonths, end);
     const intervalWeights: number[] = [];
     const cumulativeWeights = [0];
 
     for (let month = start; month < end; month += 1) {
         // Empty stretches shared by every track retain time order but consume less space.
         const touchesPaper = occupiedMonths.has(month) || occupiedMonths.has(month + 1);
-        intervalWeights.push(touchesPaper ? 1 : 0.35);
+        const emptyWeight = month < firstOccupiedMonth - 1 ? 0.15 : 0.35;
+        intervalWeights.push(touchesPaper ? 1 : emptyWeight);
     }
 
     for (const weight of intervalWeights) {

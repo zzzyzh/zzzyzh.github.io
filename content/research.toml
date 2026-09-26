@@ -1,12 +1,12 @@
 title = "Research Trajectory"
-description = "Benchmarks for multimodal intelligence, mutually reinforcing reasoning and grounding, and post-training for embodied foundation models."
+description = "Multimodal evaluation, reasoning and post-training for MLLMs, and new foundation model architectures and post-training techniques for Embodied AI."
 start_year = 2025
 end_year = 2026
 
 [[tracks]]
 id = "evaluation"
 title = "Evaluation"
-description = "Developing benchmarks for AIGC systems and MLLMs."
+description = "Developing benchmarks for AIGC and MLLMs."
 tone = "blue"
 
 [[tracks.works]]
@@ -24,9 +24,9 @@ href = "https://arxiv.org/abs/2608.11002"
 role = "coauthor"
 
 [[tracks]]
-id = "reasoning-grounding"
+id = "mllm"
 title = "Multimodal Large Language Models"
-description = "Exploring reasoning and grounding as mutually reinforcing capabilities in MLLMs."
+description = "Exploring reasoning abilities and post-training methods for MLLMs."
 tone = "gold"
 
 [[tracks.works]]
@@ -59,8 +59,8 @@ role = "primary"
 
 [[tracks]]
 id = "embodied-models"
-title = "Embodied Foundation Models"
-description = "Advancing VLA and WAM through foundation-model post-training."
+title = "Embodied AI"
+description = "Exploring new foundation model architectures and post-training techniques for Embodied AI."
 tone = "red"
 
 [[tracks.works]]
