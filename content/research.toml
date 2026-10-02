@@ -57,6 +57,13 @@ venue = "MICCAI '26"
 href = "https://arxiv.org/abs/2602.19424"
 role = "primary"
 
+[[tracks.works]]
+title = "ManiVid"
+date = "2026-09"
+venue = "Arxiv '26"
+href = "https://arxiv.org/abs/2609.30934"
+role = "primary"
+
 [[tracks]]
 id = "embodied-models"
 title = "Embodied AI"
