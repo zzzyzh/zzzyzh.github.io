@@ -1,5 +1,5 @@
 title = "Research Trajectory"
-description = "Multimodal evaluation, reasoning and post-training for MLLMs, and new foundation model architectures and post-training techniques for Embodied AI."
+description = "**Evaluation:** I build comprehensive benchmarks to assess the capabilities, limitations, and trade-offs of multimodal models. **Multimodal Large Language Models:** I study perception and reasoning, focusing on post-training techniques that enhance both capabilities. **Embodied AI:** I explore new foundation model architectures and post-training techniques for physical reasoning and interaction."
 start_year = 2025
 end_year = 2026
 

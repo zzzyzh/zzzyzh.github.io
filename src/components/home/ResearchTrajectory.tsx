@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import ReactMarkdown from 'react-markdown';
 import type {
     ResearchTone,
     ResearchTrajectoryData,
@@ -175,9 +176,20 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
             <div className="mb-5">
                 <h2 className="text-2xl font-serif font-bold text-primary">{data.title}</h2>
                 {data.description && (
-                    <p className="mt-2 max-w-3xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-500">
+                    <ReactMarkdown
+                        components={{
+                            p: ({ children }) => (
+                                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-500">
+                                    {children}
+                                </p>
+                            ),
+                            strong: ({ children }) => (
+                                <strong className="font-semibold text-primary">{children}</strong>
+                            ),
+                        }}
+                    >
                         {data.description}
-                    </p>
+                    </ReactMarkdown>
                 )}
             </div>
 
