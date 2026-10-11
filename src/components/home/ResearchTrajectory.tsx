@@ -136,6 +136,20 @@ function ContributionDot({ work, tone }: { work: ResearchWork; tone: ResearchTon
     );
 }
 
+function TrackTitle({ title }: { title: string }) {
+    const lines = title.split('\\\\').map((line) => line.trim());
+
+    return (
+        <h3 className="text-sm font-semibold leading-snug text-primary">
+            {lines.map((line, index) => (
+                <span key={`${line}-${index}`} className="block">
+                    {line}
+                </span>
+            ))}
+        </h3>
+    );
+}
+
 export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
     const years = Array.from(
         { length: data.end_year - data.start_year + 1 },
@@ -149,7 +163,8 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
     );
     const maxWorksInTrack = Math.max(0, ...data.tracks.map((track) => track.works.length));
     const timelineMinWidth = Math.max(480, years.length * 240, maxWorksInTrack * 140);
-    const trajectoryMinWidth = 256 + timelineMinWidth;
+    const trackTitleWidth = 192;
+    const trajectoryMinWidth = trackTitleWidth + timelineMinWidth;
 
     return (
         <motion.section
@@ -173,7 +188,7 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
                 tabIndex={0}
             >
                 <div style={{ minWidth: `${trajectoryMinWidth}px` }}>
-                    <div className="grid grid-cols-[16rem_minmax(0,1fr)] border-b border-neutral-200 dark:border-[rgba(148,163,184,0.18)]">
+                    <div className="grid grid-cols-[12rem_minmax(0,1fr)] border-b border-neutral-200 dark:border-[rgba(148,163,184,0.18)]">
                         <div className="sticky left-0 z-30 flex flex-col items-start justify-center gap-1 bg-neutral-50 px-4 py-2 text-[10px] font-medium text-neutral-500 dark:bg-neutral-900">
                             <span className="inline-flex items-center gap-1.5">
                                 <span className="h-2.5 w-2.5 rounded-full bg-primary" />
@@ -211,19 +226,16 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
                         return (
                             <div
                                 key={track.id}
-                                className={`grid grid-cols-[16rem_minmax(0,1fr)] ${trackIndex < data.tracks.length - 1
+                                className={`grid grid-cols-[12rem_minmax(0,1fr)] ${trackIndex < data.tracks.length - 1
                                     ? 'border-b border-neutral-200 dark:border-[rgba(148,163,184,0.18)]'
                                     : ''
                                     }`}
                             >
-                                <div className="sticky left-0 z-30 flex items-start gap-3 bg-neutral-50 px-4 py-5 dark:bg-neutral-900">
-                                    <span className={`mt-0.5 text-xs font-semibold tabular-nums ${styles.text}`}>
+                                <div className="sticky left-0 z-30 flex h-36 items-center gap-3 bg-neutral-50 px-4 dark:bg-neutral-900">
+                                    <span className={`text-xs font-semibold tabular-nums ${styles.text}`}>
                                         {String(trackIndex + 1).padStart(2, '0')}
                                     </span>
-                                    <div>
-                                        <h3 className="text-sm font-semibold leading-snug text-primary">{track.title}</h3>
-                                        <p className="mt-1 text-xs leading-relaxed text-neutral-500">{track.description}</p>
-                                    </div>
+                                    <TrackTitle title={track.title} />
                                 </div>
 
                                 <div className="relative h-36 border-l border-neutral-200 dark:border-[rgba(148,163,184,0.18)]">
@@ -304,10 +316,7 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
                                 <span className={`text-xs font-semibold tabular-nums ${styles.text}`}>
                                     {String(trackIndex + 1).padStart(2, '0')}
                                 </span>
-                                <div>
-                                    <h3 className="text-sm font-semibold text-primary">{track.title}</h3>
-                                    <p className="mt-1 text-xs leading-relaxed text-neutral-500">{track.description}</p>
-                                </div>
+                                <TrackTitle title={track.title} />
                             </div>
                             <div className="mt-4 space-y-2">
                                 {track.works.map((work) => (

@@ -6,7 +6,6 @@ end_year = 2026
 [[tracks]]
 id = "evaluation"
 title = "Evaluation"
-description = "Developing benchmarks for AIGC and MLLMs."
 tone = "blue"
 
 [[tracks.works]]
@@ -25,8 +24,7 @@ role = "coauthor"
 
 [[tracks]]
 id = "mllm"
-title = "Multimodal Large Language Models"
-description = "Exploring reasoning abilities and post-training methods for MLLMs."
+title = 'Multimodal Large \\ Language Models'
 tone = "gold"
 
 [[tracks.works]]
@@ -67,7 +65,6 @@ role = "primary"
 [[tracks]]
 id = "embodied-models"
 title = "Embodied AI"
-description = "Exploring new foundation model architectures and post-training techniques for Embodied AI."
 tone = "red"
 
 [[tracks.works]]

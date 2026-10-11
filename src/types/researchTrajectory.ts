@@ -12,7 +12,6 @@ export interface ResearchWork {
 export interface ResearchTrack {
   id: string;
   title: string;
-  description: string;
   tone: ResearchTone;
   works: ResearchWork[];
 }
