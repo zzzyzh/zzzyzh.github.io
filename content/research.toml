@@ -1,26 +1,7 @@
 title = "Research Trajectory"
-description = "**Evaluation:** I build comprehensive benchmarks to assess the capabilities, limitations, and trade-offs of multimodal models. **Multimodal Large Language Models:** I study perception and reasoning, focusing on post-training techniques that enhance both capabilities. **Embodied AI:** I explore new foundation model architectures and post-training techniques for physical reasoning and interaction."
+description = "**Multimodal Large Language Models:** I study perception and reasoning, focusing on post-training techniques that enhance both capabilities. **Embodied AI:** I explore new foundation model architectures and post-training techniques for physical reasoning and interaction. **Generative AI:** I study image generation and develop benchmarks to evaluate the capabilities and limitations of generative models."
 start_year = 2025
 end_year = 2026
-
-[[tracks]]
-id = "evaluation"
-title = "Evaluation"
-tone = "blue"
-
-[[tracks.works]]
-title = "TRIG"
-date = "2025-07"
-venue = "ICCV '25"
-href = "https://arxiv.org/abs/2507.22100"
-role = "primary"
-
-[[tracks.works]]
-title = "LingT2I"
-date = "2026-03"
-venue = "ACM MM '26"
-href = "https://arxiv.org/abs/2608.11002"
-role = "coauthor"
 
 [[tracks]]
 id = "mllm"
@@ -73,3 +54,22 @@ date = "2026-04"
 venue = "NeurIPS '26"
 href = "https://arxiv.org/abs/2604.28192"
 role = "primary"
+
+[[tracks]]
+id = "generative-ai"
+title = "Generative AI"
+tone = "blue"
+
+[[tracks.works]]
+title = "TRIG"
+date = "2025-07"
+venue = "ICCV '25"
+href = "https://arxiv.org/abs/2507.22100"
+role = "primary"
+
+[[tracks.works]]
+title = "LingT2I"
+date = "2026-03"
+venue = "ACM MM '26"
+href = "https://arxiv.org/abs/2608.11002"
+role = "coauthor"
