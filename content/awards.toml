@@ -3,6 +3,11 @@ title = "Awards"
 description = "Honors and awards I have received."
 
 [[items]]
+title = "National Scholarship for Graduate Students (2W RMB)"
+subtitle = "Ministry of Education of the People's Republic of China"
+date = "2026-10"
+
+[[items]]
 title = "First-class scholarship for outstanding students"
 subtitle = "Beijing University of Posts and Telecommunications"
 date = "2025"
