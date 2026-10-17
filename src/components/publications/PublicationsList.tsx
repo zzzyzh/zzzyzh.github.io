@@ -129,13 +129,15 @@ export default function PublicationsList({ config, publications, embedded = fals
             const isPreprint = released.includes('arxiv');
             const isTechnicalReport = released.includes('technical report');
 
-            if (!released || isPreprint || isTechnicalReport) {
+            if (!released) {
                 return stats;
             }
 
             stats.total += 1;
 
-            if (released.includes('ccf-a')) {
+            if (isPreprint || isTechnicalReport) {
+                stats.arxiv += 1;
+            } else if (released.includes('ccf-a')) {
                 stats.ccfA += 1;
             } else if (released.includes('ccf-b')) {
                 stats.ccfB += 1;
@@ -144,7 +146,7 @@ export default function PublicationsList({ config, publications, embedded = fals
             }
 
             return stats;
-        }, { total: 0, ccfA: 0, ccfB: 0, ei: 0 });
+        }, { total: 0, ccfA: 0, ccfB: 0, ei: 0, arxiv: 0 });
     }, [publications]);
 
     // Filter publications
@@ -211,9 +213,13 @@ export default function PublicationsList({ config, publications, embedded = fals
                                     <span>CCF-B</span>
                                     <span className="font-semibold tabular-nums">{publishedStats.ccfB}</span>
                                 </span>
-                                <span className="inline-flex items-center gap-2 rounded-md border border-publication-preprint/20 bg-publication-preprint/10 px-3 py-1 text-publication-preprint">
+                                <span className="inline-flex items-center gap-2 rounded-md border border-success/25 bg-success/10 px-3 py-1 text-success">
                                     <span>EI</span>
                                     <span className="font-semibold tabular-nums">{publishedStats.ei}</span>
+                                </span>
+                                <span className="inline-flex items-center gap-2 rounded-md border border-publication-preprint/20 bg-publication-preprint/10 px-3 py-1 text-publication-preprint">
+                                    <span>ArXiv</span>
+                                    <span className="font-semibold tabular-nums">{publishedStats.arxiv}</span>
                                 </span>
                             </div>
                         </div>
