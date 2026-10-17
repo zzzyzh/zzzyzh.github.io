@@ -47,6 +47,7 @@
   /* Publication metadata colors */
   --publication-ccf-a: #a44f5c;
   --publication-ccf-b: #95651f;
+  --publication-ei: #557563;
   --publication-report: #466d8c;
   --publication-preprint: #475569;
   
@@ -88,6 +89,7 @@
   /* Publication metadata */
   --color-publication-ccf-a: var(--publication-ccf-a);
   --color-publication-ccf-b: var(--publication-ccf-b);
+  --color-publication-ei: var(--publication-ei);
   --color-publication-report: var(--publication-report);
   --color-publication-preprint: var(--publication-preprint);
   
@@ -187,6 +189,7 @@ html[data-locale^="zh"] {
   /* Publication metadata colors */
   --publication-ccf-a: #f09aa3;
   --publication-ccf-b: #e5bc6a;
+  --publication-ei: #9bb9a7;
   --publication-report: #8fb7d3;
   --publication-preprint: #cbd5e1;
 }

@@ -213,7 +213,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                     <span>CCF-B</span>
                                     <span className="font-semibold tabular-nums">{publishedStats.ccfB}</span>
                                 </span>
-                                <span className="inline-flex items-center gap-2 rounded-md border border-success/25 bg-success/10 px-3 py-1 text-success">
+                                <span className="inline-flex items-center gap-2 rounded-md border border-publication-ei/25 bg-publication-ei/10 px-3 py-1 text-publication-ei">
                                     <span>EI</span>
                                     <span className="font-semibold tabular-nums">{publishedStats.ei}</span>
                                 </span>
