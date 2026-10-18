@@ -128,7 +128,7 @@ const zh: LocaleMessages = {
     noResults: '没有找到符合条件的论文。',
     abstract: '摘要',
     code: '代码',
-    firstAuthorCcfStats: '一作 / 共一 CCF 论文',
+    firstAuthorCcfStats: '一作 / 共一论文',
   },
   footer: {
     lastUpdated: '最近更新',

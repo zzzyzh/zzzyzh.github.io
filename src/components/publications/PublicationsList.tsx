@@ -113,6 +113,12 @@ export default function PublicationsList({ config, publications, embedded = fals
             }
 
             const released = publication.released?.toLowerCase() || '';
+            if (!released) {
+                return stats;
+            }
+
+            stats.total += 1;
+
             if (released.includes('ccf-a')) {
                 stats.ccfA += 1;
             } else if (released.includes('ccf-b')) {
@@ -120,7 +126,7 @@ export default function PublicationsList({ config, publications, embedded = fals
             }
 
             return stats;
-        }, { ccfA: 0, ccfB: 0 });
+        }, { total: 0, ccfA: 0, ccfB: 0 });
     }, [publications]);
 
     const publishedStats = useMemo(() => {
@@ -188,11 +194,15 @@ export default function PublicationsList({ config, publications, embedded = fals
                                 {messages.publications.firstAuthorCcfStats}
                             </span>
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="inline-flex items-center gap-2 rounded-md border border-publication-ccf-a/25 bg-publication-ccf-a/10 px-3 py-1 text-publication-ccf-a">
+                                <span className="inline-flex w-28 shrink-0 items-center justify-between gap-2 rounded-md border border-info/25 bg-info/10 px-3 py-1 text-info">
+                                    <span>Total</span>
+                                    <span className="font-semibold tabular-nums">{ccfStats.total}</span>
+                                </span>
+                                <span className="inline-flex w-28 shrink-0 items-center justify-between gap-2 rounded-md border border-publication-ccf-a/25 bg-publication-ccf-a/10 px-3 py-1 text-publication-ccf-a">
                                     <span>CCF-A</span>
                                     <span className="font-semibold tabular-nums">{ccfStats.ccfA}</span>
                                 </span>
-                                <span className="inline-flex items-center gap-2 rounded-md border border-publication-ccf-b/25 bg-publication-ccf-b/10 px-3 py-1 text-publication-ccf-b">
+                                <span className="inline-flex w-28 shrink-0 items-center justify-between gap-2 rounded-md border border-publication-ccf-b/25 bg-publication-ccf-b/10 px-3 py-1 text-publication-ccf-b">
                                     <span>CCF-B</span>
                                     <span className="font-semibold tabular-nums">{ccfStats.ccfB}</span>
                                 </span>
@@ -201,23 +211,23 @@ export default function PublicationsList({ config, publications, embedded = fals
                                 Published papers
                             </span>
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="inline-flex items-center gap-2 rounded-md border border-info/25 bg-info/10 px-3 py-1 text-info">
+                                <span className="inline-flex w-28 shrink-0 items-center justify-between gap-2 rounded-md border border-info/25 bg-info/10 px-3 py-1 text-info">
                                     <span>Total</span>
                                     <span className="font-semibold tabular-nums">{publishedStats.total}</span>
                                 </span>
-                                <span className="inline-flex items-center gap-2 rounded-md border border-publication-ccf-a/25 bg-publication-ccf-a/10 px-3 py-1 text-publication-ccf-a">
+                                <span className="inline-flex w-28 shrink-0 items-center justify-between gap-2 rounded-md border border-publication-ccf-a/25 bg-publication-ccf-a/10 px-3 py-1 text-publication-ccf-a">
                                     <span>CCF-A</span>
                                     <span className="font-semibold tabular-nums">{publishedStats.ccfA}</span>
                                 </span>
-                                <span className="inline-flex items-center gap-2 rounded-md border border-publication-ccf-b/25 bg-publication-ccf-b/10 px-3 py-1 text-publication-ccf-b">
+                                <span className="inline-flex w-28 shrink-0 items-center justify-between gap-2 rounded-md border border-publication-ccf-b/25 bg-publication-ccf-b/10 px-3 py-1 text-publication-ccf-b">
                                     <span>CCF-B</span>
                                     <span className="font-semibold tabular-nums">{publishedStats.ccfB}</span>
                                 </span>
-                                <span className="inline-flex items-center gap-2 rounded-md border border-publication-ei/25 bg-publication-ei/10 px-3 py-1 text-publication-ei">
+                                <span className="inline-flex w-28 shrink-0 items-center justify-between gap-2 rounded-md border border-publication-ei/25 bg-publication-ei/10 px-3 py-1 text-publication-ei">
                                     <span>EI</span>
                                     <span className="font-semibold tabular-nums">{publishedStats.ei}</span>
                                 </span>
-                                <span className="inline-flex items-center gap-2 rounded-md border border-publication-preprint/20 bg-publication-preprint/10 px-3 py-1 text-publication-preprint">
+                                <span className="inline-flex w-28 shrink-0 items-center justify-between gap-2 rounded-md border border-publication-preprint/20 bg-publication-preprint/10 px-3 py-1 text-publication-preprint">
                                     <span>ArXiv</span>
                                     <span className="font-semibold tabular-nums">{publishedStats.arxiv}</span>
                                 </span>
