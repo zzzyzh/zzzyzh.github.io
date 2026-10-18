@@ -208,7 +208,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                 </span>
                             </div>
                             <span className="font-medium text-neutral-600 dark:text-neutral-300">
-                                Published papers
+                                Published Papers
                             </span>
                             <div className="flex flex-wrap items-center gap-2">
                                 <span className="inline-flex w-28 shrink-0 items-center justify-between gap-2 rounded-md border border-info/25 bg-info/10 px-3 py-1 text-info">
