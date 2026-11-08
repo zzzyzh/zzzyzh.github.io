@@ -4,14 +4,14 @@ description = "Study, Research, and Internship experiences."
 
 [[items]]
 title = "Research Intern"
-subtitle = "Simplexity Robotics"
+subtitle = "[Simplexity Robotics](https://www.simplexityrobotics.com/)"
 date = "2026.01 - Now"
 image = "/icons/sr.png"
 content = "Led by [Peng Jia](https://scholar.google.com/citations?user=Z_QY_VwAAAAJ&hl=en)"
 
 [[items]]
 title = "Research Assistant"
-subtitle = "Peking University, HMI Lab"
+subtitle = "[Peking University](https://www.pku.edu.cn/), HMI Lab"
 date = "2026.01 - Now"
 image = "/icons/pku.png"
 content = """
@@ -21,7 +21,7 @@ Worked with [Jiaming Liu](https://scholar.google.com/citations?user=cPki5sUAAAAJ
 
 [[items]]
 title = "Research Assistant"
-subtitle = "Shanghai AI Lab"
+subtitle = "[Shanghai AI Lab](https://www.shlab.org.cn/)"
 date = "2026.01 - 2026.10"
 image = "/icons/shanghai_ailab.png"
 content = """
@@ -31,14 +31,14 @@ Worked with [Hengrui Kang](https://scholar.google.com/citations?user=kVbzWCAAAAA
 
 [[items]]
 title = "Research Intern"
-subtitle = "Stepfun"
+subtitle = "[Stepfun](https://www.stepfun.com/company)"
 date = "2025.09 - 2026.02"
 image = "/icons/stepfun.png"
 content = "Led by [Zheng Ge](https://scholar.google.com/citations?user=hJ-VrrIAAAAJ&hl=zh-CN) and [Xiangyu Zhang](https://scholar.google.com/citations?user=yuB-cfoAAAAJ&hl=zh-CN)"
 
 [[items]]
 title = "Master Student"
-subtitle = "Beijing University of Posts and Telecommunications, PRIS Lab"
+subtitle = "[Beijing University of Posts and Telecommunications](https://www.bupt.edu.cn/), [PRIS Lab](https://github.com/PRIS-CV)"
 date = "2024.09 - Now"
 image = "/icons/bupt.png"
 content = """
@@ -48,14 +48,14 @@ Worked with [Muxi Diao](https://github.com/LeonDiao0427).
 
 [[items]]
 title = "Bachelor Student"
-subtitle = "Queen Mary University of London"
+subtitle = "[Queen Mary University of London](https://www.qmul.ac.uk/)"
 date = "2020.09 - 2024.06"
 image = "/icons/qmul.png"
 content = "Worked with [Binzhu Xie](https://scholar.google.com/citations?user=yFREVP0AAAAJ&hl=en) and [Sicheng Zhang](https://scholar.google.com/citations?user=exERJrYAAAAJ&hl=en)"
 
 [[items]]
 title = "Bachelor Student"
-subtitle = "Beijing University of Posts and Telecommunications"
+subtitle = "[Beijing University of Posts and Telecommunications](https://www.bupt.edu.cn/)"
 date = "2020.09 - 2024.06"
 image = "/icons/bupt.png"
 content = "Worked with [Tianyu Lin](https://scholar.google.com/citations?user=eHJYs-IAAAAJ&hl=en)"

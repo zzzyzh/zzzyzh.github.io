@@ -36,7 +36,7 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                                     <div className="flex-shrink-0 overflow-hidden rounded-md border border-neutral-200 dark:border-neutral-800 bg-white">
                                         <Image
                                             src={item.image}
-                                            alt={`${item.subtitle || item.title} icon`}
+                                            alt={`${item.subtitle?.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') || item.title} icon`}
                                             width={embedded ? 32 : 40}
                                             height={embedded ? 32 : 40}
                                             className="h-8 w-8 object-contain p-1 sm:h-10 sm:w-10"
@@ -63,7 +63,23 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
                             )}
                         </div>
                         {item.subtitle && (
-                            <p className={`${embedded ? "text-sm" : "text-base"} text-accent font-medium mb-3`}>{item.subtitle}</p>
+                            <ReactMarkdown
+                                components={{
+                                    p: ({ children }) => (
+                                        <p className={`${embedded ? "text-sm" : "text-base"} text-accent font-medium mb-3`}>{children}</p>
+                                    ),
+                                    a: ({ ...props }) => (
+                                        <a
+                                            {...props}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="transition-colors hover:underline"
+                                        />
+                                    ),
+                                }}
+                            >
+                                {item.subtitle}
+                            </ReactMarkdown>
                         )}
                         {item.content && (
                             <div className={`${embedded ? "text-sm" : "text-base"} text-neutral-600 dark:text-neutral-500 leading-relaxed`}>
