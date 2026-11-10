@@ -3,21 +3,21 @@ title = "Experience"
 description = "Study, Research, and Internship experiences."
 
 [[items]]
-title = "Research Intern"
-subtitle = "[Simplexity Robotics](https://www.simplexityrobotics.com/)"
-date = "2026.01 - Now"
-image = "/icons/sr.png"
-content = "Led by [Peng Jia](https://scholar.google.com/citations?user=Z_QY_VwAAAAJ&hl=en)"
-
-[[items]]
 title = "Research Assistant"
 subtitle = "[Peking University](https://www.pku.edu.cn/), HMI Lab"
-date = "2026.01 - Now"
+date = "2026.02 - Now"
 image = "/icons/pku.png"
 content = """
 Supervised by [Shanghang Zhang](https://scholar.google.com/citations?user=voqw10cAAAAJ&hl=en).
 Worked with [Jiaming Liu](https://scholar.google.com/citations?user=cPki5sUAAAAJ&hl=en) and [Hao Chen](https://scholar.google.com/citations?user=tT03tysAAAAJ&hl=zh-CN).
 """
+
+[[items]]
+title = "Research Intern"
+subtitle = "[Simplexity Robotics](https://www.simplexityrobotics.com/)"
+date = "2026.02 - 2026.12"
+image = "/icons/sr.png"
+content = "Led by [Peng Jia](https://scholar.google.com/citations?user=Z_QY_VwAAAAJ&hl=en)"
 
 [[items]]
 title = "Research Assistant"
