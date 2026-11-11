@@ -43,6 +43,13 @@ venue = "Arxiv '26"
 href = "https://arxiv.org/abs/2609.30934"
 role = "primary"
 
+[[tracks.works]]
+title = "LooM"
+date = "2026-11"
+venue = "Arxiv '26"
+href = "https://arxiv.org/abs/2611.06835"
+role = "coauthor"
+
 [[tracks]]
 id = "embodied-models"
 title = "Embodied AI"
@@ -54,6 +61,13 @@ date = "2026-04"
 venue = "NeurIPS '26"
 href = "https://arxiv.org/abs/2604.28192"
 role = "primary"
+
+[[tracks.works]]
+title = "LaST0.5"
+date = "2026-11"
+venue = "Arxiv '26"
+href = "https://arxiv.org/abs/2611.14048"
+role = "coauthor"
 
 [[tracks]]
 id = "generative-ai"
