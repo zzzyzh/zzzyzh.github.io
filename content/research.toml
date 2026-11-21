@@ -76,6 +76,13 @@ venue = "Arxiv '26"
 href = "https://arxiv.org/abs/2611.14048"
 role = "coauthor"
 
+[[tracks.works]]
+title = "LaST1.0"
+date = "2026-11"
+venue = "Arxiv '26"
+href = "https://arxiv.org/abs/2611.23974"
+role = "coauthor"
+
 [[tracks]]
 id = "generative-ai"
 title = "Generative AI"
