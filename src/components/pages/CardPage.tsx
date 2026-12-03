@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import ReactMarkdown from 'react-markdown';
 import { CardPageConfig } from '@/types/page';
+import GitHubRepositoryCard from '@/components/pages/GitHubRepositoryCard';
 
 export default function CardPage({ config, embedded = false }: { config: CardPageConfig; embedded?: boolean }) {
     return (
@@ -22,7 +23,15 @@ export default function CardPage({ config, embedded = false }: { config: CardPag
             </div>
 
             <div className={`grid ${embedded ? "gap-4" : "gap-6"}`}>
-                {config.items.map((item, index) => (
+                {config.items.map((item, index) => item.github ? (
+                    <GitHubRepositoryCard
+                        key={item.github.repository}
+                        item={item}
+                        github={item.github}
+                        embedded={embedded}
+                        index={index}
+                    />
+                ) : (
                     <motion.div
                         key={index}
                         initial={{ opacity: 0, y: 20 }}

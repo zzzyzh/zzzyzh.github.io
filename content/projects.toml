@@ -1,0 +1,42 @@
+type = "card"
+title = "Projects"
+description = "Open-source tools I build for coding and research."
+
+[[items]]
+title = "cli2api"
+subtitle = "CLI-to-API gateway"
+content = "Deploy Codex, Cursor Agent, and Claude Code CLIs as OpenAI- and Anthropic-compatible APIs, with multi-account rotation and usage monitoring."
+link = "https://github.com/zzzyzh/cli2api"
+
+[items.github]
+repository = "zzzyzh/cli2api"
+language = "TypeScript"
+stars = 1
+forks = 0
+license = "MIT"
+
+[[items]]
+title = "cli-tools"
+subtitle = "Codex account management"
+content = "Manage multiple Codex accounts from the command line, bind CODEX_HOME directories, check usage limits, and keep access to local sessions when switching accounts."
+link = "https://github.com/zzzyzh/cli-tools"
+
+[items.github]
+repository = "zzzyzh/cli-tools"
+language = "Rust"
+stars = 1
+forks = 0
+license = "MIT"
+
+[[items]]
+title = "daily-research"
+subtitle = "Daily research workspace"
+content = "Find papers based on your research interests, develop research ideas linked to their sources, and export the results as Markdown."
+link = "https://github.com/zzzyzh/daily-research"
+
+[items.github]
+repository = "zzzyzh/daily-research"
+language = "Python"
+stars = 1
+forks = 0
+license = "MIT"

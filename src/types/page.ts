@@ -22,6 +22,15 @@ export interface CardItem {
     tags?: string[];
     link?: string;
     image?: string;
+    github?: GitHubRepositoryConfig;
+}
+
+export interface GitHubRepositoryConfig {
+    repository: string;
+    language: string;
+    stars: number;
+    forks: number;
+    license?: string;
 }
 
 export interface CardPageConfig extends BasePageConfig {
