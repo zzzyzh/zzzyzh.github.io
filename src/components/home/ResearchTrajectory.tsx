@@ -86,12 +86,13 @@ function createCompressedTimelineScale(
     return (date: string) => {
         const month = Math.max(start, Math.min(end, getMonthIndex(date)));
         const progress = cumulativeWeights[month - start] / totalWeight;
-        return 2.5 + progress * 89.5;
+        // Newer dates sit on the left, in the initial scroll viewport.
+        return 92 - progress * 89.5;
     };
 }
 
 function getYearPosition(year: number, getPosition: (date: string) => number): number {
-    return getPosition(`${year}-01`);
+    return getPosition(`${year}-12`);
 }
 
 function getRelaxedTimelinePositions(
@@ -158,14 +159,17 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
     const [selectedRole, setSelectedRole] = useState<'all' | 'primary' | 'coauthor'>('all');
     const availableYears = Array.from(
         { length: data.end_year - data.start_year + 1 },
-        (_, index) => data.start_year + index,
+        (_, index) => data.end_year - index,
     );
     const years = selectedYear === 'all' ? availableYears : [Number(selectedYear)];
     const timeFilteredTracks = data.tracks.map((track) => ({
         ...track,
-        works: track.works.filter((work) => (
-            selectedYear === 'all' || work.date.split('-')[0] === selectedYear
-        )),
+        works: track.works
+            .filter((work) => (
+                selectedYear === 'all' || work.date.split('-')[0] === selectedYear
+            ))
+            .sort((a, b) => getMonthIndex(a.date) - getMonthIndex(b.date))
+            .reverse(),
     }));
     const filteredTracks = timeFilteredTracks.map((track) => ({
         ...track,
@@ -177,8 +181,8 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
     const allWorks = timeFilteredTracks.flatMap((track) => track.works);
     const getTimelinePosition = createCompressedTimelineScale(
         allWorks,
-        years[0],
         years[years.length - 1],
+        years[0],
     );
     const maxWorksInTrack = Math.max(0, ...timeFilteredTracks.map((track) => track.works.length));
     const timelineMinWidth = Math.max(520, years.length * 310, maxWorksInTrack * 100);
