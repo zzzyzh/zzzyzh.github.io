@@ -57,6 +57,13 @@ venue = "Arxiv '26"
 href = "https://arxiv.org/abs/2611.06835"
 role = "coauthor"
 
+[[tracks.works]]
+title = "CausalViT"
+date = "2026-12"
+venue = "Tech Report"
+href = "https://arxiv.org/abs/2612.11463"
+role = "coauthor"
+
 [[tracks]]
 id = "embodied-models"
 title = "Embodied AI"

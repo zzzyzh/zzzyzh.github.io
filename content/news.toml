@@ -1,5 +1,9 @@
 [[news]]
 date = "2026-12"
+content = "Released [CausalViT](https://arxiv.org/abs/2612.11463)! 🎉"
+
+[[news]]
+date = "2026-12"
 content = "[LaST0.5](https://arxiv.org/abs/2611.14048) accepted to AAAI 2027 (CCF-A)! 🎉"
 
 [[news]]
