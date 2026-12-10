@@ -10,7 +10,7 @@ import {
     BookOpenIcon,
     DocumentTextIcon
 } from '@heroicons/react/24/outline';
-import { Globe, Github } from 'lucide-react';
+import PublicationLinks from '@/components/publications/PublicationLinks';
 import { Publication } from '@/types/publication';
 import { PublicationPageConfig } from '@/types/page';
 import { cn } from '@/lib/utils';
@@ -42,18 +42,6 @@ function getReleasedClassName(released: string): string {
     }
 
     return 'border-primary/20 bg-primary/5 text-primary';
-}
-
-function ArxivIcon() {
-    return (
-        <span className="text-[10px] font-semibold italic leading-none tracking-tight">
-            arXiv
-        </span>
-    );
-}
-
-function HuggingFaceIcon() {
-    return <span className="text-sm leading-none">🤗</span>;
 }
 
 export default function PublicationsList({ config, publications, embedded = false }: PublicationsListProps) {
@@ -414,64 +402,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 {pub.released}
                                             </span>
                                         )}
-                                        {pub.project && (
-                                            <a
-                                                href={pub.project}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-800 dark:text-neutral-300"
-                                            >
-                                                <Globe className="h-3.5 w-3.5 mr-1.5" />
-                                                Project
-                                            </a>
-                                        )}
-                                        {pub.paper && (
-                                            <a
-                                                href={pub.paper}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-800 dark:text-neutral-300"
-                                            >
-                                                <span className="mr-1.5 inline-flex items-center">
-                                                    <ArxivIcon />
-                                                </span>
-                                                Paper
-                                            </a>
-                                        )}
-                                        {(pub.github || pub.code) && (
-                                            <a
-                                                href={pub.github || pub.code}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-800 dark:text-neutral-300"
-                                            >
-                                                <Github className="h-3.5 w-3.5 mr-1.5" />
-                                                Code
-                                            </a>
-                                        )}
-                                        {pub.huggingface && (
-                                            <a
-                                                href={pub.huggingface}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-800 dark:text-neutral-300"
-                                            >
-                                                <span className="mr-1.5 inline-flex items-center">
-                                                    <HuggingFaceIcon />
-                                                </span>
-                                                HuggingFace
-                                            </a>
-                                        )}
-                                        {pub.doi && (
-                                            <a
-                                                href={`https://doi.org/${pub.doi}`}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center rounded-md border border-transparent bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:bg-accent hover:text-white dark:bg-neutral-800 dark:text-neutral-300"
-                                            >
-                                                DOI
-                                            </a>
-                                        )}
+                                        <PublicationLinks publication={pub} />
                                         {pub.abstract && (
                                             <button
                                                 onClick={() => setExpandedAbstractId(expandedAbstractId === pub.id ? null : pub.id)}

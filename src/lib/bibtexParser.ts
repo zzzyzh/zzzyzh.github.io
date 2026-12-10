@@ -56,8 +56,10 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     // Parse tags/keywords
     const keywords = tags.keywords?.split(',').map((k: string) => k.trim()) || [];
 
-    // Parse selected field (convert string to boolean)
-    const selected = tags.selected === 'true' || tags.selected === 'yes';
+    // An explicit value overrides automatic homepage selection.
+    const selected = tags.selected === undefined
+      ? undefined
+      : tags.selected === 'true' || tags.selected === 'yes';
 
     // Parse preview field (remove braces if present)
     const preview = tags.preview?.replace(/[{}]/g, '');

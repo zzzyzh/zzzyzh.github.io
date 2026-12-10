@@ -84,6 +84,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                       <SelectedPublications
                         key={section.id}
                         publications={section.publications || []}
+                        researchTracks={page.sections.find((item) => item.type === 'trajectory')?.trajectory?.tracks}
                         title={section.title}
                         enableOnePageMode={data.enableOnePageMode}
                       />

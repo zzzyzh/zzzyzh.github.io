@@ -40,14 +40,21 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
           content: section.source ? getMarkdownContent(section.source, locale) : '',
         };
       case 'publications': {
-        const bibtex = getBibtexContent('publications.bib', locale);
+        const bibtex = getBibtexContent(section.source || 'publications.bib', locale);
         const allPubs = parseBibTeX(bibtex, locale);
         const filteredPubs = section.filter === 'selected'
-          ? allPubs.filter((p) => p.selected)
+          ? allPubs.filter((p) => p.selected ?? (
+            p.authors[0]?.isHighlighted === true
+            || p.authors.some((author) => author.isHighlighted && author.isCoAuthor)
+            || p.type === 'technical-report'
+            || /\btech(?:nical)?\s+report\b/i.test(p.released || '')
+          ))
           : allPubs;
         return {
           ...section,
-          publications: filteredPubs.slice(0, section.limit || 5),
+          publications: section.limit === undefined
+            ? filteredPubs
+            : filteredPubs.slice(0, section.limit),
         };
       }
       case 'list': {
