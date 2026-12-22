@@ -64,6 +64,13 @@ venue = "Tech Report"
 href = "https://arxiv.org/abs/2612.11463"
 role = "coauthor"
 
+[[tracks.works]]
+title = "Native Sparse DeltaNet"
+date = "2026-12"
+venue = "Arxiv '26"
+href = "https://arxiv.org/abs/2612.30355"
+role = "coauthor"
+
 [[tracks]]
 id = "embodied-models"
 title = "Embodied AI"
