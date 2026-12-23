@@ -363,13 +363,13 @@ export default function ResearchTrajectory({ data }: ResearchTrajectoryProps) {
                                                             href={work.href}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className={`absolute left-1/2 w-max max-w-36 -translate-x-1/2 rounded-lg border px-2.5 py-1.5 text-center shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${styles.border} ${styles.surface} ${isAbove
+                                                            className={`absolute left-1/2 w-max max-w-48 -translate-x-1/2 rounded-lg border px-2.5 py-1.5 text-center shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${styles.border} ${styles.surface} ${isAbove
                                                                 ? 'bottom-[calc(50%+0.75rem)]'
                                                                 : 'top-[calc(50%+0.75rem)]'
                                                                 }`}
                                                             aria-label={`${work.title}, ${work.venue}, ${work.date}`}
                                                         >
-                                                            <span className={`block text-xs font-semibold leading-tight ${styles.text}`}>
+                                                            <span className={`block truncate text-xs font-semibold leading-tight ${styles.text}`}>
                                                                 {work.title}
                                                             </span>
                                                             <span className="mt-0.5 block text-[10px] leading-tight text-neutral-500">
